@@ -455,7 +455,7 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--ink)}
           <code>"travelPublic":{"$t":{".read":true,".write":"auth!=null"}}</code>
         </div>
       </div>
-      <button class="btn-so" onclick="signOut()">Sign out</button>
+      <button class="btn-so" onclick="confirmSignOut()">Sign out</button>
     </div>
   </div>
 
@@ -556,6 +556,24 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--ink)}
   </div>
 </div>
 
+<!-- SIGN OUT -->
+<div id="so-mod" style="position:fixed;inset:0;z-index:400;display:none;align-items:center;
+  justify-content:center;background:rgba(0,0,0,.5);padding:24px">
+  <div style="background:#fff;border-radius:22px;padding:32px 28px;max-width:340px;width:100%;text-align:center">
+    <div style="font-size:36px;margin-bottom:14px">👋</div>
+    <div style="font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:600;margin-bottom:8px">Sign out?</div>
+    <div style="font-size:14px;color:#999;margin-bottom:28px;line-height:1.6">You'll be taken back to the En Route home page.</div>
+    <div style="display:flex;gap:10px">
+      <button onclick="document.getElementById('so-mod').style.display='none'"
+        style="flex:1;padding:13px;background:none;border:1.5px solid #E8E8E4;border-radius:14px;
+        font-size:14px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif">Cancel</button>
+      <button onclick="doSignOut()"
+        style="flex:1;padding:13px;background:#E53935;color:#fff;border:none;border-radius:14px;
+        font-size:14px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif">Sign out</button>
+    </div>
+  </div>
+</div>
+
 <!-- SHARE -->
 <div id="share-mod">
   <div class="share-card">
@@ -644,7 +662,8 @@ auth.onAuthStateChanged(user => {
 });
 
 function signIn(){ auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(console.error); }
-function signOut(){ auth.signOut(); }
+function confirmSignOut(){ document.getElementById('so-mod').style.display='flex'; }
+function doSignOut(){ auth.signOut().then(()=>{ window.location.href='index.html'; }); }
 function saveApiUrl(v){ apiUrl=v; localStorage.setItem('travel_api_url',v); }
 
 /* === NAVIGATION === */
