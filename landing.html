@@ -72,8 +72,17 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;
   font-size:14px;cursor:pointer;text-decoration:none;
   display:inline-flex;align-items:center;gap:8px;transition:all .2s}
 .hb-s:hover{border-color:rgba(255,255,255,.5);background:rgba(255,255,255,.06)}
+.hero-what{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;
+  width:100%;max-width:860px;margin-top:0;position:relative;z-index:1}
+@media(max-width:768px){.hero-what{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.hero-what{grid-template-columns:1fr 1fr}}
+.hw-card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);
+  border-radius:var(--r);padding:18px 16px;backdrop-filter:blur(4px);text-align:left}
+.hw-icon{font-size:22px;display:block;margin-bottom:8px}
+.hw-label{font-size:13px;font-weight:500;color:#fff;margin-bottom:5px}
+.hw-body{font-size:12px;color:rgba(255,255,255,.45);line-height:1.6}
 .hero-dest{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;
-  margin-top:56px;position:relative;z-index:1}
+  margin-top:32px;position:relative;z-index:1}
 .hd{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);
   border-radius:100px;padding:7px 16px;font-size:12px;color:rgba(255,255,255,.55)}
 
@@ -245,23 +254,46 @@ footer a:hover{color:#C8A87A}
 <nav>
   <a class="nav-logo" href="#">En <em>Route</em></a>
   <div class="nav-links">
-    <button class="nl active" onclick="showTab('story')">Story</button>
+    <button class="nl active" onclick="showTab('story')">Our Story</button>
     <button class="nl" onclick="showTab('trips')">Trips</button>
-    <button class="nl" onclick="showTab('table')">Table</button>
-    <button class="nl" onclick="showTab('wear')">Wear</button>
+    <button class="nl" onclick="showTab('table')">Where to Eat</button>
+    <button class="nl" onclick="showTab('wear')">What to Wear</button>
   </div>
-  <a class="nav-cta" href="index.html">Open App ↗</a>
+  <a class="nav-cta" href="app.html">Open App ↗</a>
 </nav>
 
 <!-- HERO -->
 <section id="hero">
-  <div class="hero-eyebrow">Travel curated</div>
+  <div class="hero-eyebrow">Travel curated by people who actually go</div>
   <h1 class="hero-title">En<em>Route</em></h1>
   <div class="hero-rule"></div>
-  <p class="hero-sub">Real itineraries. Honest restaurant picks. Thoughtful packing lists — from trips we've actually taken. And an AI that helps plan yours.</p>
-  <div class="hero-btns">
-    <a class="hb-p" href="index.html">✨ Plan My Trip</a>
-    <button class="hb-s" onclick="scrollToTabs('story')">Read Our Story</button>
+
+  <div class="hero-what">
+    <div class="hw-card">
+      <span class="hw-icon">📍</span>
+      <div class="hw-label">Real Itineraries</div>
+      <div class="hw-body">Day-by-day plans from trips we've actually taken — no filler, no vague advice.</div>
+    </div>
+    <div class="hw-card">
+      <span class="hw-icon">🍽️</span>
+      <div class="hw-label">Where to Eat</div>
+      <div class="hw-body">Restaurants we've personally eaten at, with honest notes on what to order.</div>
+    </div>
+    <div class="hw-card">
+      <span class="hw-icon">👗</span>
+      <div class="hw-label">What to Wear</div>
+      <div class="hw-body">Packing lists and outfit ideas for each destination, occasion by occasion.</div>
+    </div>
+    <div class="hw-card">
+      <span class="hw-icon">✨</span>
+      <div class="hw-label">AI Trip Planner</div>
+      <div class="hw-body">Going somewhere new? Our AI designs custom itineraries based on your dates and style.</div>
+    </div>
+  </div>
+
+  <div class="hero-btns" style="margin-top:44px">
+    <a class="hb-p" href="app.html">✨ Plan My Trip</a>
+    <button class="hb-s" onclick="scrollToTabs('story')">Our Story</button>
   </div>
   <div class="hero-dest">
     <span class="hd">🇵🇫 French Polynesia</span>
@@ -274,10 +306,10 @@ footer a:hover{color:#C8A87A}
 
 <!-- TABS NAV -->
 <div id="tabs-nav">
-  <button class="tn active" onclick="showTab('story')">Story</button>
+  <button class="tn active" onclick="showTab('story')">Our Story</button>
   <button class="tn" onclick="showTab('trips')">Trips</button>
-  <button class="tn" onclick="showTab('table')">Table</button>
-  <button class="tn" onclick="showTab('wear')">Wear</button>
+  <button class="tn" onclick="showTab('table')">Where to Eat</button>
+  <button class="tn" onclick="showTab('wear')">What to Wear</button>
 </div>
 
 <!-- ══ STORY ══ -->
@@ -331,7 +363,7 @@ footer a:hover{color:#C8A87A}
   <p class="sec-body" style="margin-bottom:44px">Browse our destinations. Each comes with a full day-by-day itinerary, restaurant guide, and packing list — all inside the app.</p>
 
   <div class="dest-grid">
-    <a class="dc au" href="index.html">
+    <a class="dc au" href="app.html">
       <div class="dc-band" style="background:linear-gradient(150deg,#001A19 0%,#00504D 50%,#0097A7 100%)">
         <span class="dc-flag">🇵🇫</span>
         <span class="dc-pill visited">✓ Been there</span>
@@ -347,7 +379,7 @@ footer a:hover{color:#C8A87A}
       </div>
     </a>
 
-    <a class="dc au" href="index.html">
+    <a class="dc au" href="app.html">
       <div class="dc-band" style="background:linear-gradient(150deg,#1A0800 0%,#BF360C 50%,#FF8F00 100%)">
         <span class="dc-flag">🇲🇽</span>
         <span class="dc-pill visited">✓ Been there</span>
@@ -363,7 +395,7 @@ footer a:hover{color:#C8A87A}
       </div>
     </a>
 
-    <a class="dc au" href="index.html">
+    <a class="dc au" href="app.html">
       <div class="dc-band" style="background:linear-gradient(150deg,#000D1A 0%,#0D2E6E 50%,#42A5F5 100%)">
         <span class="dc-flag">🇭🇷</span>
         <span class="dc-pill visited">✓ Been there</span>
@@ -379,7 +411,7 @@ footer a:hover{color:#C8A87A}
       </div>
     </a>
 
-    <a class="dc au" href="index.html">
+    <a class="dc au" href="app.html">
       <div class="dc-band" style="background:linear-gradient(150deg,#0A0A2E 0%,#1976D2 50%,#FFD740 100%)">
         <span class="dc-flag">🇬🇷</span>
         <span class="dc-pill visited">✓ Been there</span>
@@ -395,7 +427,7 @@ footer a:hover{color:#C8A87A}
       </div>
     </a>
 
-    <a class="dc au" href="index.html">
+    <a class="dc au" href="app.html">
       <div class="dc-band" style="background:linear-gradient(150deg,#1A0008 0%,#B71C1C 50%,#D63051 100%)">
         <span class="dc-flag">🇯🇵</span>
         <span class="dc-pill">✦ Manifesting</span>
@@ -417,7 +449,7 @@ footer a:hover{color:#C8A87A}
       <h3>Going somewhere <em>we haven't?</em></h3>
       <p>Our AI planner designs custom day-by-day itineraries based on your destination, travel style, and how many days you have.</p>
     </div>
-    <a class="ai-strip-btn" href="index.html">✨ Plan with AI</a>
+    <a class="ai-strip-btn" href="app.html">✨ Plan with AI</a>
   </div>
 </section>
 
@@ -584,7 +616,7 @@ footer a:hover{color:#C8A87A}
   <div class="wear-cta">
     <h3>Building your own <em>packing list?</em></h3>
     <p>Open the app to save outfit ideas for your specific trip — add occasion tags and notes so you never over-pack (or under-dress) again.</p>
-    <a class="hb-p" href="index.html">👗 Open the app</a>
+    <a class="hb-p" href="app.html">👗 Open the app</a>
   </div>
 </section>
 
@@ -593,7 +625,7 @@ footer a:hover{color:#C8A87A}
   <div class="ft-logo">En <em>Route</em></div>
   <div>Real trips. Honest picks. A little AI magic.</div>
   <div style="margin-top:14px">
-    <a href="index.html">Open App</a>
+    <a href="app.html">Open App</a>
     <span class="ft-sep">·</span>
     <a href="#" onclick="scrollToTabs('story')">Our Story</a>
     <span class="ft-sep">·</span>

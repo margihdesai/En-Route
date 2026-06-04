@@ -2,1087 +2,667 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<meta name="theme-color" content="#111111">
-<title>En Route</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
-<script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-database-compat.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Real itineraries, honest restaurant picks, and packing ideas from two people who travel obsessively.">
+<title>En Route — Travel Curated</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --bg:#F8F8F6;--white:#FFF;--ink:#111;--ink-mid:#555;--ink-light:#999;
-  --border:#E8E8E4;--r:14px;--r-lg:22px;
-  --sh:0 2px 16px rgba(0,0,0,.06);--sh-h:0 10px 40px rgba(0,0,0,.14);
-  --nav-h:64px;--hdr-h:56px;
+  --bg:#F2EDE6;
+  --white:#FFFDF9;
+  --ink:#1A1814;
+  --ink-mid:#6B6560;
+  --ink-light:#AAA49E;
+  --border:#E4DDD5;
+  --green:#1E3A2A;
+  --gold:#B8894A;
+  --gold-light:#F5EDD9;
+  --coral:#C4553A;
+  --r:14px;--r-lg:22px;
+  --sh:0 2px 12px rgba(30,20,10,.06);
+  --sh-h:0 12px 44px rgba(30,20,10,.12);
 }
-html,body{height:100%;overflow:hidden;-webkit-tap-highlight-color:transparent}
-body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--ink)}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--ink);overflow-x:hidden}
 
-/* ── AUTH ── */
-#auth{height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
-  background:linear-gradient(155deg,#050510 0%,#0D0824 40%,#1A0A3E 70%,#0A1A18 100%);
-  color:#fff;text-align:center;padding:40px 32px;position:fixed;inset:0;z-index:1000}
-.a-flag{font-size:52px;margin-bottom:20px}
-.a-title{font-family:'Cormorant Garamond',serif;font-size:54px;font-weight:400;letter-spacing:-2px;line-height:.9;margin-bottom:14px}
-.a-title em{font-style:italic;color:#A8D5D1}
-.a-sub{font-size:14px;opacity:.5;max-width:280px;line-height:1.7;margin-bottom:44px}
-.btn-g{background:#fff;color:#111;border:none;border-radius:100px;padding:14px 28px;
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;
+  height:58px;display:flex;align-items:center;justify-content:space-between;
+  padding:0 32px;background:rgba(30,58,42,.96);backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(184,137,74,.2)}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:400;
+  color:#fff;letter-spacing:-.3px;text-decoration:none}
+.nav-logo em{font-style:italic;color:#C8A87A}
+.nav-links{display:flex;gap:4px}
+.nl{background:none;border:none;color:rgba(255,255,255,.5);font-family:'DM Sans',sans-serif;
+  font-size:13px;cursor:pointer;padding:7px 14px;border-radius:100px;transition:all .2s}
+.nl:hover,.nl.active{color:#fff;background:rgba(255,255,255,.12)}
+.nav-cta{background:var(--gold);color:#fff;border:none;border-radius:100px;
+  padding:9px 20px;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;
+  cursor:pointer;text-decoration:none;transition:opacity .15s;white-space:nowrap}
+.nav-cta:hover{opacity:.85}
+@media(max-width:640px){nav{padding:0 16px}.nav-links{display:none}}
+
+/* ── HERO ── */
+#hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;text-align:center;padding:80px 24px 60px;
+  background:linear-gradient(160deg,#0D1F14 0%,#1E3A2A 45%,#2A4A35 75%,#1A2E20 100%);
+  position:relative;overflow:hidden}
+#hero::before{content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 70% 50% at 50% 45%,rgba(184,137,74,.12) 0%,transparent 70%)}
+.hero-eyebrow{font-size:11px;letter-spacing:.28em;text-transform:uppercase;
+  color:rgba(200,168,122,.7);margin-bottom:24px;position:relative;z-index:1}
+.hero-title{font-family:'Cormorant Garamond',serif;font-size:clamp(64px,11vw,120px);
+  font-weight:300;color:#fff;line-height:.85;letter-spacing:-3px;margin-bottom:28px;
+  position:relative;z-index:1}
+.hero-title em{font-style:italic;color:#C8A87A;display:block}
+.hero-rule{width:48px;height:1px;background:rgba(184,137,74,.5);margin:0 auto 28px;
+  position:relative;z-index:1}
+.hero-sub{font-size:clamp(14px,2vw,16px);color:rgba(255,255,255,.52);max-width:480px;
+  line-height:1.9;margin-bottom:48px;position:relative;z-index:1}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;position:relative;z-index:1}
+.hb-p{background:var(--gold);color:#fff;border:none;border-radius:100px;padding:15px 32px;
   font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;cursor:pointer;
-  display:flex;align-items:center;gap:10px;box-shadow:0 4px 20px rgba(0,0,0,.3);
-  transition:transform .15s,box-shadow .15s;margin:0 auto}
-.btn-g:hover{transform:translateY(-1px);box-shadow:0 6px 28px rgba(0,0,0,.4)}
+  text-decoration:none;display:inline-flex;align-items:center;gap:8px;
+  box-shadow:0 4px 20px rgba(184,137,74,.35);transition:transform .15s,box-shadow .15s}
+.hb-p:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(184,137,74,.45)}
+.hb-s{background:transparent;color:rgba(255,255,255,.8);border:1.5px solid rgba(255,255,255,.22);
+  border-radius:100px;padding:14px 32px;font-family:'DM Sans',sans-serif;
+  font-size:14px;cursor:pointer;text-decoration:none;
+  display:inline-flex;align-items:center;gap:8px;transition:all .2s}
+.hb-s:hover{border-color:rgba(255,255,255,.5);background:rgba(255,255,255,.06)}
+.hero-what{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;
+  width:100%;max-width:860px;margin-top:0;position:relative;z-index:1}
+@media(max-width:768px){.hero-what{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.hero-what{grid-template-columns:1fr 1fr}}
+.hw-card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);
+  border-radius:var(--r);padding:18px 16px;backdrop-filter:blur(4px);text-align:left}
+.hw-icon{font-size:22px;display:block;margin-bottom:8px}
+.hw-label{font-size:13px;font-weight:500;color:#fff;margin-bottom:5px}
+.hw-body{font-size:12px;color:rgba(255,255,255,.45);line-height:1.6}
+.hero-dest{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;
+  margin-top:32px;position:relative;z-index:1}
+.hd{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);
+  border-radius:100px;padding:7px 16px;font-size:12px;color:rgba(255,255,255,.55)}
 
-/* ── APP SHELL ── */
-#app{height:100vh;display:flex;flex-direction:column;overflow:hidden}
-#app.hidden{display:none}
+/* ── TABS ── */
+#tabs-nav{position:sticky;top:58px;z-index:90;background:rgba(255,253,249,.97);
+  backdrop-filter:blur(12px);border-bottom:1px solid var(--border);
+  display:flex;justify-content:center}
+.tn{background:none;border:none;border-bottom:2px solid transparent;cursor:pointer;
+  padding:16px 28px;font-size:13px;font-weight:400;color:var(--ink-light);
+  font-family:'DM Sans',sans-serif;transition:all .2s;white-space:nowrap}
+.tn:hover{color:var(--ink-mid)}
+.tn.active{color:var(--green);font-weight:500;border-bottom-color:var(--green)}
+@media(max-width:640px){.tn{padding:14px 16px;font-size:12px}}
 
-/* ── HEADER ── */
-#hdr{height:var(--hdr-h);display:flex;align-items:center;justify-content:space-between;
-  padding:0 16px;border-bottom:1px solid var(--border);
-  background:rgba(248,248,246,.96);backdrop-filter:blur(12px);
-  position:relative;z-index:50;flex-shrink:0}
-.hdr-title{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;letter-spacing:-.5px}
-.hdr-actions{display:flex;align-items:center;gap:8px}
-.hdr-btn{background:none;border:none;cursor:pointer;padding:7px;border-radius:50%;
-  font-size:18px;color:var(--ink);display:flex;align-items:center;justify-content:center;
-  transition:background .15s;line-height:1}
-.hdr-btn:hover{background:rgba(0,0,0,.06)}
-.btn-back{background:none;border:none;cursor:pointer;font-size:13px;color:var(--ink-mid);
-  display:flex;align-items:center;gap:5px;padding:8px;border-radius:8px;
-  transition:color .15s;font-family:'DM Sans',sans-serif}
-.btn-back:hover{color:var(--ink)}
-#avatar{width:30px;height:30px;border-radius:50%;object-fit:cover;cursor:pointer;
-  border:2px solid var(--border);display:none}
+/* ── SECTIONS ── */
+.tab-section{display:none;padding:72px 24px 96px;max-width:1100px;margin:0 auto}
+.tab-section.active{display:block}
+.sec-eyebrow{font-size:10px;letter-spacing:.28em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:14px}
+.sec-title{font-family:'Cormorant Garamond',serif;font-size:clamp(40px,5vw,64px);
+  font-weight:300;line-height:.92;letter-spacing:-1.5px;margin-bottom:20px;color:var(--ink)}
+.sec-title em{font-style:italic;color:var(--green)}
+.sec-body{font-size:15px;color:var(--ink-mid);line-height:1.9;max-width:600px}
 
-/* ── VIEWS AREA ── */
-#views{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch}
+/* ── STORY ── */
+.story-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start;margin-top:56px}
+@media(max-width:768px){.story-grid{grid-template-columns:1fr;gap:40px}}
 
-/* ── BOTTOM NAV ── */
-#bnav{height:var(--nav-h);display:flex;border-top:1px solid var(--border);
-  background:rgba(248,248,246,.96);backdrop-filter:blur(12px);flex-shrink:0;
-  padding:0 8px;padding-bottom:env(safe-area-inset-bottom,0)}
-.nb{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
-  gap:3px;background:none;border:none;cursor:pointer;padding:10px 4px;
-  border-radius:12px;transition:background .15s;color:var(--ink-light);font-family:'DM Sans',sans-serif}
-.nb.active{color:var(--ink)}
-.nb span:first-child{font-size:20px;line-height:1}
-.nb span:last-child{font-size:10px;letter-spacing:.03em;font-weight:500}
+.story-img{border-radius:var(--r-lg);aspect-ratio:4/5;
+  background:linear-gradient(160deg,var(--green) 0%,#2A5A3A 60%,#3A7A50 100%);
+  display:flex;align-items:center;justify-content:center;font-size:80px;opacity:.3;
+  position:relative;overflow:hidden}
+.story-pullquote{background:var(--white);border-radius:var(--r);border:1px solid var(--border);
+  padding:22px 24px;margin-top:16px;box-shadow:var(--sh)}
+.story-pullquote p{font-family:'Cormorant Garamond',serif;font-size:20px;font-style:italic;
+  font-weight:300;line-height:1.6;color:var(--ink)}
+.story-pullquote cite{font-size:11px;color:var(--ink-light);margin-top:10px;display:block;
+  letter-spacing:.1em;text-transform:uppercase}
 
-/* ── VIEWS ── */
-.view{display:none;padding:20px 16px;padding-bottom:24px}
-.view.active{display:block}
-#view-chat{display:none;flex-direction:column;height:100%;padding:0;position:relative}
-#view-chat.active{display:flex}
+.story-copy p{font-size:15px;color:var(--ink-mid);line-height:1.9;margin-bottom:18px}
+.story-copy p:first-child{font-family:'Cormorant Garamond',serif;font-size:21px;
+  font-weight:300;color:var(--ink);line-height:1.65}
+.names{display:flex;gap:10px;margin-top:28px}
+.nc{padding:9px 22px;border-radius:100px;font-size:13px;font-weight:500}
+.nc-m{background:var(--green);color:#fff}
+.nc-s{background:transparent;border:1.5px solid var(--green);color:var(--green)}
 
-/* ── HOME ── */
-.greeting-card{background:linear-gradient(135deg,#111,#2a2a2a);border-radius:var(--r-lg);
-  padding:22px 22px 18px;color:#fff;margin-bottom:24px;position:relative;overflow:hidden}
-.greeting-card::before{content:'✈️';position:absolute;right:16px;top:12px;font-size:52px;opacity:.1;line-height:1}
-.g-name{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:400;line-height:1.1}
-.g-sub{font-size:12px;opacity:.5;margin-top:4px}
-.g-prompts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-.qp{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.15);border-radius:100px;
-  padding:6px 14px;font-size:12px;cursor:pointer;backdrop-filter:blur(4px);
-  transition:background .15s;font-family:'DM Sans',sans-serif;color:#fff;
-  white-space:nowrap}
-.qp:hover{background:rgba(255,255,255,.22)}
+.values{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:56px}
+@media(max-width:640px){.values{grid-template-columns:1fr}}
+.val{background:var(--white);border:1px solid var(--border);border-radius:var(--r);
+  padding:24px 20px;box-shadow:var(--sh)}
+.val-icon{font-size:26px;margin-bottom:10px}
+.val-name{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;
+  margin-bottom:6px;color:var(--ink)}
+.val-body{font-size:13px;color:var(--ink-mid);line-height:1.75}
 
-.sec-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
-.sec-lbl{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-light)}
-.btn-new{background:var(--ink);color:#fff;border:none;border-radius:100px;
-  padding:8px 18px;font-size:12px;font-weight:500;cursor:pointer;
-  font-family:'DM Sans',sans-serif;transition:opacity .15s}
-.btn-new:hover{opacity:.8}
-
-.trips-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-@media(min-width:480px){.trips-grid{grid-template-columns:repeat(3,1fr)}}
-@media(min-width:768px){.trips-grid{grid-template-columns:repeat(4,1fr)}}
-
-.tc{background:var(--white);border-radius:var(--r);border:1px solid var(--border);
-  overflow:hidden;cursor:pointer;transition:transform .18s,box-shadow .18s;position:relative}
-.tc:hover{transform:translateY(-3px);box-shadow:var(--sh-h)}
-.tc-band{height:90px;display:flex;flex-direction:column;justify-content:flex-end;
-  padding:10px 12px;position:relative;overflow:hidden}
-.tc-flag{position:absolute;top:6px;right:8px;font-size:38px;opacity:.18;line-height:1}
-.tc-name{font-family:'Cormorant Garamond',serif;font-size:16px;font-weight:600;
-  color:#fff;line-height:1.05;position:relative;z-index:1}
-.tc-sub{font-size:10px;color:rgba(255,255,255,.62);margin-top:2px;position:relative;z-index:1}
-.tc-body{padding:10px 12px 12px}
-.sp{font-size:10px;font-weight:500;padding:3px 9px;border-radius:100px;display:inline-block}
-.sp-v{background:#E6F4EA;color:#1E6E35}
-.sp-u{background:#F3EEFF;color:#6B3FA0}
-.tc-menu{position:absolute;top:6px;left:8px;z-index:10}
-.kb-btn{background:rgba(0,0,0,.32);border:none;border-radius:50%;width:24px;height:24px;
-  cursor:pointer;font-size:13px;display:flex;align-items:center;justify-content:center;
-  color:#fff;transition:background .15s}
-.kb-btn:hover{background:rgba(0,0,0,.55)}
-.kb-menu{position:absolute;top:28px;left:0;background:var(--white);border:1px solid var(--border);
-  border-radius:12px;box-shadow:var(--sh-h);overflow:hidden;min-width:120px;z-index:100;display:none}
-.kb-menu.open{display:block}
-.kb-item{padding:10px 14px;font-size:13px;cursor:pointer;display:flex;align-items:center;
-  gap:8px;border:none;background:none;width:100%;text-align:left;
-  font-family:'DM Sans',sans-serif;transition:background .1s}
-.kb-item:hover{background:var(--bg)}
-.kb-item.del{color:#E53935}
-
-.empty-st{text-align:center;padding:60px 24px;color:var(--ink-light)}
-.empty-st span{font-size:48px;display:block;margin-bottom:12px}
-
-/* ── TRIP DETAIL ── */
-#trip-hero{border-radius:0;overflow:hidden;margin:-20px -16px 0}
-.th-inner{height:160px;display:flex;flex-direction:column;justify-content:flex-end;
+/* ── TRIPS ── */
+.dest-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin-top:0}
+.dc{background:var(--white);border-radius:var(--r-lg);border:1px solid var(--border);
+  overflow:hidden;transition:transform .2s,box-shadow .2s;cursor:pointer;
+  text-decoration:none;display:block;color:inherit;box-shadow:var(--sh)}
+.dc:hover{transform:translateY(-4px);box-shadow:var(--sh-h)}
+.dc-band{height:170px;display:flex;flex-direction:column;justify-content:flex-end;
   padding:20px;position:relative;overflow:hidden}
-.th-flag{position:absolute;top:14px;right:14px;font-size:72px;opacity:.14;line-height:1}
-.th-name{font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:400;
-  color:#fff;line-height:.95;position:relative;z-index:1}
-.th-name em{font-style:italic}
-.th-sub{font-size:12px;color:rgba(255,255,255,.6);margin-top:4px;position:relative;z-index:1}
-.th-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;position:relative;z-index:1}
-.th-tag{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);
-  border-radius:100px;padding:4px 12px;font-size:11px;color:#fff}
+.dc-flag{position:absolute;top:14px;right:14px;font-size:60px;opacity:.16;line-height:1}
+.dc-pill{position:absolute;top:14px;left:14px;background:rgba(0,0,0,.3);
+  border:1px solid rgba(255,255,255,.2);border-radius:100px;padding:4px 12px;
+  font-size:10px;color:#fff;letter-spacing:.06em;backdrop-filter:blur(4px)}
+.dc-pill.visited{background:rgba(30,58,42,.7);border-color:rgba(184,137,74,.4)}
+.dc-name{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:300;
+  color:#fff;line-height:.92;position:relative;z-index:1}
+.dc-name em{font-style:italic}
+.dc-sub{font-size:11px;color:rgba(255,255,255,.58);margin-top:5px;position:relative;z-index:1}
+.dc-body{padding:16px 20px 20px}
+.dc-desc{font-size:13px;color:var(--ink-mid);line-height:1.65;margin-bottom:14px}
+.dc-tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.dtag{font-size:10px;padding:3px 10px;border-radius:100px;
+  background:var(--bg);color:var(--ink-mid);border:1px solid var(--border)}
+.dc-cta{font-size:12px;font-weight:500;color:var(--green);display:flex;align-items:center;gap:5px}
 
-.trip-tabs{display:flex;border-bottom:1px solid var(--border);margin:0 -16px;
-  padding:0 16px;overflow-x:auto;background:var(--bg);
-  position:sticky;top:0;z-index:40;scrollbar-width:none}
-.trip-tabs::-webkit-scrollbar{display:none}
-.tab-btn{padding:14px 18px;font-size:13px;font-weight:400;color:var(--ink-light);
-  background:none;border:none;border-bottom:2px solid transparent;cursor:pointer;
-  white-space:nowrap;transition:all .2s;font-family:'DM Sans',sans-serif}
-.tab-btn.active{color:var(--ink);font-weight:500;border-bottom-color:var(--ink)}
-.tab-pane{display:none;padding-top:16px;padding-bottom:60px}
-.tab-pane.active{display:block}
+.ai-strip{margin-top:52px;background:linear-gradient(135deg,var(--green) 0%,#2A5A3A 100%);
+  border-radius:var(--r-lg);padding:36px 36px;
+  display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.ai-strip h3{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:300;
+  color:#fff;letter-spacing:-.5px;margin-bottom:6px}
+.ai-strip h3 em{font-style:italic;color:#C8A87A}
+.ai-strip p{font-size:13px;color:rgba(255,255,255,.5);max-width:380px;line-height:1.7}
+.ai-strip-btn{background:var(--gold);color:#fff;border:none;border-radius:100px;
+  padding:14px 28px;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;
+  cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;
+  flex-shrink:0;box-shadow:0 4px 16px rgba(184,137,74,.4);transition:opacity .15s}
+.ai-strip-btn:hover{opacity:.85}
 
-/* ── CONTENT CARDS ── */
-.cc{background:var(--white);border-radius:var(--r);border:1px solid var(--border);
-  padding:14px 14px 12px;margin-bottom:10px;position:relative}
-.cc-actions{display:flex;gap:4px;position:absolute;top:10px;right:10px}
-.ib{background:none;border:none;cursor:pointer;padding:5px;border-radius:8px;
-  font-size:14px;color:var(--ink-light);transition:background .15s,color .15s;line-height:1}
-.ib:hover{background:var(--bg);color:var(--ink)}
-.ib.del:hover{background:#FFEBEE;color:#E53935}
-.cc-num{font-size:10px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;
-  color:var(--ink-light);margin-bottom:8px}
-.cc-icon{font-size:22px;display:block;margin-bottom:6px}
-.cc-title{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;
-  line-height:1.1;margin-bottom:3px;padding-right:60px}
-.cc-sum{font-size:12px;color:var(--ink-light);line-height:1.4;margin-bottom:8px}
-.cc-hl{list-style:none;display:flex;flex-direction:column;gap:4px}
-.cc-hl li{font-size:12px;color:var(--ink-light);display:flex;gap:6px;align-items:flex-start;line-height:1.35}
-.cc-hl li::before{content:'';width:4px;height:4px;border-radius:50%;background:var(--ink-light);flex-shrink:0;margin-top:5px}
+/* ── TABLE ── */
+.dest-filter{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:44px}
+.df{background:var(--white);border:1.5px solid var(--border);border-radius:100px;
+  padding:8px 18px;font-size:13px;cursor:pointer;font-family:'DM Sans',sans-serif;
+  transition:all .15s;color:var(--ink-mid)}
+.df.active,.df:hover{background:var(--green);border-color:var(--green);color:#fff}
 
-.fc-name{font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:600;padding-right:60px}
-.fc-meta{font-size:11px;color:var(--ink-light);margin:2px 0 8px}
-.fc-must{background:var(--bg);border-radius:8px;padding:7px 10px;font-size:12px;
-  font-style:italic;color:var(--ink-mid);margin-bottom:8px;line-height:1.4}
+.cb{margin-bottom:52px}
+.cb.hidden{display:none}
+.cb-hd{display:flex;align-items:baseline;gap:14px;margin-bottom:6px;padding-bottom:12px;
+  border-bottom:1px solid var(--border)}
+.cb-flag{font-size:28px}
+.cb-name{font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:300;letter-spacing:-.5px}
+.cb-intro{font-size:14px;color:var(--ink-mid);line-height:1.75;max-width:600px;margin:12px 0 28px}
+
+.city-grp{margin-bottom:32px}
+.city-lbl{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);
+  margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.city-lbl::after{content:'';flex:1;height:1px;background:var(--border)}
+.food-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.fc{background:var(--white);border:1px solid var(--border);border-radius:var(--r);
+  padding:16px;box-shadow:var(--sh);transition:box-shadow .2s}
+.fc:hover{box-shadow:var(--sh-h)}
+.fc-row{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:5px}
+.fc-name{font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:600;line-height:1.1;color:var(--ink)}
+.fc-stars{font-size:11px;color:var(--gold);flex-shrink:0;margin-top:2px}
+.fc-meta{font-size:11px;color:var(--ink-light);margin-bottom:9px}
+.fc-must{font-size:13px;font-style:italic;color:var(--ink-mid);line-height:1.55;
+  background:var(--gold-light);border-radius:8px;padding:8px 11px;margin-bottom:9px}
 .fc-badges{display:flex;gap:6px;flex-wrap:wrap}
-.fb{font-size:10px;padding:3px 9px;border-radius:100px;border:1px solid var(--border);
-  background:#F5F5F0;color:var(--ink-mid)}
-.fb-v{background:#E8F5E9;color:#2E7D32;border-color:#C8E6C9}
-.fc-note{font-size:12px;color:var(--ink-mid);margin-top:8px;line-height:1.5}
+.fb{font-size:10px;padding:3px 10px;border-radius:100px;
+  background:var(--bg);color:var(--ink-mid);border:1px solid var(--border)}
+.fb-v{background:#E8F3EC;color:#2A6B3A;border-color:#B8DCC4}
 
-.oc{background:var(--white);border-radius:var(--r);border:1px solid var(--border);
-  overflow:hidden;margin-bottom:10px;position:relative}
-.oc-thumb{height:130px;display:flex;align-items:center;justify-content:center}
-.oc-icon{font-size:44px;opacity:.4;position:relative;z-index:1}
-.oc-body{padding:12px 14px 14px}
-.oc-actions{display:flex;gap:4px;position:absolute;top:8px;right:8px}
-.oc-name{font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:600;
-  padding-right:60px;margin-bottom:6px}
-.occ-tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
-.occ-tag{font-size:10px;font-weight:500;padding:3px 9px;border-radius:100px;
-  background:#F0F0F0;color:var(--ink-mid)}
-.oc-when{font-size:12px;color:var(--ink-light);margin-bottom:5px;line-height:1.4}
-.oc-desc{font-size:12px;color:var(--ink-mid);line-height:1.6}
+/* ── WEAR ── */
+.wear-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;margin-top:8px}
+.wc{background:var(--white);border:1px solid var(--border);border-radius:var(--r-lg);
+  overflow:hidden;box-shadow:var(--sh);transition:transform .2s,box-shadow .2s}
+.wc:hover{transform:translateY(-3px);box-shadow:var(--sh-h)}
+.wc-thumb{height:110px;display:flex;align-items:center;justify-content:center;font-size:38px}
+.wc-body{padding:14px 16px 18px}
+.wc-trip{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+.wc-name{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;
+  margin-bottom:7px;color:var(--ink)}
+.wc-tags{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px}
+.wt{font-size:10px;padding:3px 10px;border-radius:100px;background:var(--bg);
+  color:var(--ink-mid);border:1px solid var(--border)}
+.wc-desc{font-size:12px;color:var(--ink-mid);line-height:1.65}
 
-.btn-add-sec{width:100%;padding:12px;border-radius:var(--r);border:1.5px dashed var(--border);
-  background:none;cursor:pointer;font-size:13px;color:var(--ink-light);
-  font-family:'DM Sans',sans-serif;transition:all .15s;margin-top:4px}
-.btn-add-sec:hover{border-color:var(--ink-mid);color:var(--ink);background:var(--white)}
+.wear-cta{margin-top:56px;text-align:center;padding:52px 24px;
+  background:var(--white);border-radius:var(--r-lg);border:1px solid var(--border);box-shadow:var(--sh)}
+.wear-cta h3{font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:300;
+  margin-bottom:10px;color:var(--ink)}
+.wear-cta h3 em{font-style:italic;color:var(--green)}
+.wear-cta p{font-size:14px;color:var(--ink-mid);margin-bottom:28px;line-height:1.8;max-width:440px;margin-left:auto;margin-right:auto}
 
-/* ── CHAT ── */
-.chat-bar{padding:10px 16px;border-bottom:1px solid var(--border);background:var(--white);
-  display:flex;align-items:center;gap:10px;flex-shrink:0}
-.chat-bar label{font-size:11px;color:var(--ink-light);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
-.chat-sel{border:1px solid var(--border);border-radius:8px;padding:5px 10px;font-size:12px;
-  font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--ink);flex:1;max-width:200px}
-.chat-qps{display:flex;gap:8px;overflow-x:auto;padding:10px 16px 0;flex-shrink:0;scrollbar-width:none}
-.chat-qps::-webkit-scrollbar{display:none}
-#chat-msgs{flex:1;overflow-y:auto;padding:12px 16px;display:flex;flex-direction:column;
-  gap:10px;padding-bottom:70px}
-.cm{max-width:86%;display:flex;flex-direction:column;gap:4px}
-.cm.u{align-self:flex-end;align-items:flex-end}
-.cm.ai{align-self:flex-start;align-items:flex-start}
-.cb{padding:10px 14px;border-radius:18px;font-size:14px;line-height:1.6}
-.u .cb{background:var(--ink);color:#fff;border-radius:18px 18px 4px 18px}
-.ai .cb{background:var(--white);border:1px solid var(--border);color:var(--ink);
-  border-radius:18px 18px 18px 4px}
-.apply-btn{background:#E8F5E9;color:#1E6E35;border:none;border-radius:100px;
-  padding:7px 16px;font-size:12px;font-weight:500;cursor:pointer;
-  font-family:'DM Sans',sans-serif;margin-top:4px;transition:background .15s}
-.apply-btn:hover{background:#C8E6C9}
-.typing{display:flex;gap:4px;align-items:center;padding:11px 14px;background:var(--white);
-  border:1px solid var(--border);border-radius:18px 18px 18px 4px;align-self:flex-start}
-.td{width:6px;height:6px;border-radius:50%;background:var(--ink-light);
-  animation:tdot 1.2s infinite}
-.td:nth-child(2){animation-delay:.2s}
-.td:nth-child(3){animation-delay:.4s}
-@keyframes tdot{0%,80%,100%{transform:scale(1);opacity:.5}40%{transform:scale(1.2);opacity:1}}
-#chat-in-bar{position:absolute;bottom:0;left:0;right:0;padding:10px 16px;
-  padding-bottom:calc(10px + env(safe-area-inset-bottom,0));
-  background:rgba(248,248,246,.96);backdrop-filter:blur(12px);
-  border-top:1px solid var(--border);display:flex;gap:8px;align-items:center}
-#chat-in{flex:1;border:1px solid var(--border);border-radius:24px;padding:10px 16px;
-  font-size:14px;font-family:'DM Sans',sans-serif;background:var(--white);
-  color:var(--ink);outline:none;transition:border-color .15s}
-#chat-in:focus{border-color:var(--ink)}
-#chat-send{width:40px;height:40px;border-radius:50%;background:var(--ink);color:#fff;
-  border:none;cursor:pointer;font-size:18px;display:flex;align-items:center;
-  justify-content:center;flex-shrink:0;transition:opacity .15s}
-#chat-send:hover{opacity:.8}
-
-/* ── SETTINGS ── */
-.stg-sec{margin-bottom:24px}
-.stg-sec-ttl{font-size:11px;letter-spacing:.18em;text-transform:uppercase;
-  color:var(--ink-light);margin-bottom:12px}
-.stg-card{background:var(--white);border-radius:var(--r);border:1px solid var(--border);overflow:hidden}
-.stg-user{display:flex;align-items:center;gap:14px;padding:16px}
-.stg-user img{width:48px;height:48px;border-radius:50%;border:2px solid var(--border)}
-.stg-uname{font-weight:500;font-size:15px}
-.stg-uemail{font-size:13px;color:var(--ink-light);margin-top:1px}
-.stg-field{padding:14px 16px;border-bottom:1px solid var(--border)}
-.stg-field:last-child{border-bottom:none}
-.stg-field label{font-size:11px;color:var(--ink-light);display:block;margin-bottom:6px;letter-spacing:.08em;text-transform:uppercase}
-.stg-field input,.stg-field textarea{width:100%;border:1px solid var(--border);border-radius:10px;
-  padding:10px 12px;font-size:13px;font-family:'DM Sans',sans-serif;
-  color:var(--ink);background:var(--bg);outline:none;resize:none}
-.stg-field input:focus,.stg-field textarea:focus{border-color:var(--ink)}
-.btn-so{width:100%;padding:13px;background:none;border:1.5px solid var(--border);
-  border-radius:var(--r);font-size:14px;font-weight:500;color:var(--ink);
-  cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .15s;margin-top:12px}
-.btn-so:hover{background:#FFEBEE;border-color:#EF9A9A;color:#E53935}
-.inst{background:#FFFCF0;border:1px solid #F0E4A0;border-radius:var(--r);
-  padding:14px 16px;font-size:12px;color:#6B5010;line-height:1.8;margin-top:10px}
-.inst h4{margin-bottom:6px;font-size:13px}
-.inst code{background:rgba(0,0,0,.08);padding:1px 5px;border-radius:4px;font-size:11px;
-  font-family:monospace}
-.inst a{color:#6B5010}
-
-/* ── SHEETS ── */
-#sh-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:200;display:none}
-#sh-overlay.open{display:block}
-.sheet{position:fixed;bottom:0;left:0;right:0;background:var(--white);
-  border-radius:24px 24px 0 0;z-index:300;max-height:92vh;overflow-y:auto;
-  padding-bottom:calc(16px + env(safe-area-inset-bottom,0));display:none}
-.sheet.open{display:block;animation:sup .3s cubic-bezier(.34,1.2,.64,1)}
-@keyframes sup{from{transform:translateY(100%)}to{transform:translateY(0)}}
-.sh-handle{width:36px;height:4px;background:var(--border);border-radius:2px;margin:12px auto 4px}
-.sh-title{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:600;
-  padding:8px 20px 4px;letter-spacing:-.5px}
-.sh-form{padding:12px 20px 20px;display:flex;flex-direction:column;gap:14px}
-.fr{display:flex;flex-direction:column;gap:5px}
-.fr2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.fl{font-size:11px;letter-spacing:.12em;text-transform:uppercase;
-  color:var(--ink-light);font-family:'DM Sans',sans-serif}
-.fi{border:1px solid var(--border);border-radius:10px;padding:10px 12px;
-  font-size:14px;font-family:'DM Sans',sans-serif;color:var(--ink);
-  width:100%;outline:none;background:var(--white);transition:border-color .15s;resize:none}
-.fi:focus{border-color:var(--ink)}
-.fi::placeholder{color:var(--ink-light)}
-.ftog{display:flex;align-items:center;justify-content:space-between;padding:8px 0}
-.tgl{position:relative;width:44px;height:24px;flex-shrink:0}
-.tgl input{opacity:0;width:0;height:0;position:absolute}
-.tgl-s{position:absolute;inset:0;background:var(--border);border-radius:12px;cursor:pointer;transition:background .2s}
-.tgl-s::after{content:'';position:absolute;left:3px;top:3px;width:18px;height:18px;
-  border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 4px rgba(0,0,0,.2)}
-.tgl input:checked+.tgl-s{background:var(--ink)}
-.tgl input:checked+.tgl-s::after{transform:translateX(20px)}
-.g-picker{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.g-sw{height:40px;border-radius:10px;cursor:pointer;border:2px solid transparent;
-  transition:border-color .15s,transform .15s}
-.g-sw.sel,.g-sw:hover{border-color:var(--ink);transform:scale(1.05)}
-.star-row{display:flex;gap:4px}
-.star-btn{background:none;border:none;cursor:pointer;font-size:22px;
-  color:#DDD;transition:color .1s;padding:0 2px;line-height:1}
-.star-btn.on{color:#F9A825}
-.f-actions{display:flex;gap:10px;margin-top:4px}
-.bp{flex:1;padding:13px;background:var(--ink);color:#fff;border:none;
-  border-radius:var(--r);font-size:14px;font-weight:500;cursor:pointer;
-  font-family:'DM Sans',sans-serif;transition:opacity .15s}
-.bp:hover{opacity:.85}
-.bs{padding:13px 20px;background:none;border:1.5px solid var(--border);
-  border-radius:var(--r);font-size:14px;font-weight:500;color:var(--ink);
-  cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .15s}
-.bs:hover{border-color:var(--ink)}
-
-/* ── SHARE ── */
-#share-mod{position:fixed;inset:0;z-index:400;display:none;align-items:center;
-  justify-content:center;background:rgba(0,0,0,.55);padding:24px}
-#share-mod.open{display:flex}
-.share-card{background:var(--white);border-radius:var(--r-lg);padding:28px 24px;
-  max-width:380px;width:100%;text-align:center}
-.share-card h3{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:600;margin-bottom:6px}
-.share-card p{font-size:13px;color:var(--ink-light);margin-bottom:18px;line-height:1.5}
-.share-link{background:var(--bg);border:1px solid var(--border);border-radius:10px;
-  padding:10px 14px;font-size:11px;color:var(--ink-mid);word-break:break-all;
-  margin-bottom:14px;text-align:left;font-family:monospace;line-height:1.6}
-.share-btns{display:flex;gap:10px}
+/* ── FOOTER ── */
+footer{background:var(--green);color:rgba(255,255,255,.45);text-align:center;
+  padding:52px 24px;font-size:13px;line-height:2.2}
+footer a{color:rgba(255,255,255,.6);text-decoration:none;transition:color .15s}
+footer a:hover{color:#C8A87A}
+.ft-logo{font-family:'Cormorant Garamond',serif;font-size:30px;color:#fff;
+  font-weight:300;margin-bottom:10px;letter-spacing:-.5px}
+.ft-logo em{font-style:italic;color:#C8A87A}
+.ft-sep{margin:0 12px;opacity:.3}
 
 /* ── UTILS ── */
 .hidden{display:none!important}
-.load{text-align:center;padding:40px;color:var(--ink-light);font-size:14px}
-@keyframes fu{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
-.au{animation:fu .3s ease both}
+@keyframes fu{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.au{animation:fu .5s ease both}
 </style>
 </head>
 <body>
 
-<!-- AUTH -->
-<div id="auth">
-  <span class="a-flag">✈️</span>
-  <h1 class="a-title">En<br><em>Route</em></h1>
-  <p class="a-sub">Your trips, beautifully organised.</p>
-  <button class="btn-g" onclick="signIn()">
-    <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20H24v8h11.3C33.6 33.2 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3 0 5.7 1.1 7.8 2.9l5.7-5.7C34.1 6.7 29.3 4.8 24 4.8 12.3 4.8 3 14.2 3 24c0 9.9 7.6 18 17.3 19.4V36C25.4 34.3 28 30 28 24c0-.7-.1-1.4-.2-2H44z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.5 15.1 18.9 12 24 12c3 0 5.7 1.1 7.8 2.9l5.7-5.7C34.1 6.7 29.3 4.8 24 4.8c-7.7 0-14.3 4.4-17.7 10z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-1.8 13.5-4.7l-6.2-5.2C29.3 35.6 26.8 36 24 36c-5.3 0-9.6-2.8-11.3-6.8l-6.6 4.9C9.5 39.4 16.3 44 24 44z"/><path fill="#1976D2" d="M43.6 20H24v8h11.3c-.9 2.7-2.7 4.9-5.1 6.3l6.2 5.2C40.5 36.4 44 30.7 44 24c0-1.4-.1-2.7-.4-4z"/></svg>
-    Sign in with Google
-  </button>
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">En <em>Route</em></a>
+  <div class="nav-links">
+    <button class="nl active" onclick="showTab('story')">Our Story</button>
+    <button class="nl" onclick="showTab('trips')">Trips</button>
+    <button class="nl" onclick="showTab('table')">Where to Eat</button>
+    <button class="nl" onclick="showTab('wear')">What to Wear</button>
+  </div>
+  <a class="nav-cta" href="app.html">Open App ↗</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-eyebrow">Travel curated by people who actually go</div>
+  <h1 class="hero-title">En<em>Route</em></h1>
+  <div class="hero-rule"></div>
+
+  <div class="hero-what">
+    <div class="hw-card">
+      <span class="hw-icon">📍</span>
+      <div class="hw-label">Real Itineraries</div>
+      <div class="hw-body">Day-by-day plans from trips we've actually taken — no filler, no vague advice.</div>
+    </div>
+    <div class="hw-card">
+      <span class="hw-icon">🍽️</span>
+      <div class="hw-label">Where to Eat</div>
+      <div class="hw-body">Restaurants we've personally eaten at, with honest notes on what to order.</div>
+    </div>
+    <div class="hw-card">
+      <span class="hw-icon">👗</span>
+      <div class="hw-label">What to Wear</div>
+      <div class="hw-body">Packing lists and outfit ideas for each destination, occasion by occasion.</div>
+    </div>
+    <div class="hw-card">
+      <span class="hw-icon">✨</span>
+      <div class="hw-label">AI Trip Planner</div>
+      <div class="hw-body">Going somewhere new? Our AI designs custom itineraries based on your dates and style.</div>
+    </div>
+  </div>
+
+  <div class="hero-btns" style="margin-top:44px">
+    <a class="hb-p" href="app.html">✨ Plan My Trip</a>
+    <button class="hb-s" onclick="scrollToTabs('story')">Our Story</button>
+  </div>
+  <div class="hero-dest">
+    <span class="hd">🇵🇫 French Polynesia</span>
+    <span class="hd">🇲🇽 Mexico</span>
+    <span class="hd">🇭🇷 Croatia</span>
+    <span class="hd">🇬🇷 Greece</span>
+    <span class="hd">🇯🇵 Japan</span>
+  </div>
+</section>
+
+<!-- TABS NAV -->
+<div id="tabs-nav">
+  <button class="tn active" onclick="showTab('story')">Our Story</button>
+  <button class="tn" onclick="showTab('trips')">Trips</button>
+  <button class="tn" onclick="showTab('table')">Where to Eat</button>
+  <button class="tn" onclick="showTab('wear')">What to Wear</button>
 </div>
 
-<!-- APP -->
-<div id="app" class="hidden">
-  <header id="hdr">
-    <button id="btn-back" class="btn-back hidden" onclick="goBack()">← Back</button>
-    <span class="hdr-title" id="hdr-title">En Route</span>
-    <div class="hdr-actions">
-      <button class="hdr-btn hidden" id="btn-share" onclick="openShare()" title="Share trip">🔗</button>
-      <img id="avatar" alt="You" onclick="navigate('settings')">
-    </div>
-  </header>
+<!-- ══ STORY ══ -->
+<section id="tab-story" class="tab-section active">
+  <div class="sec-eyebrow">Who we are</div>
+  <h2 class="sec-title">We travel obsessively.<br><em>Now we share it.</em></h2>
 
-  <div id="views">
-    <!-- HOME -->
-    <div id="view-home" class="view active">
-      <div class="greeting-card">
-        <div class="g-name" id="g-name">Welcome ✈️</div>
-        <div class="g-sub">Where to next?</div>
-        <div class="g-prompts">
-          <button class="qp" onclick="goToChat('Plan a new trip for me')">✨ Plan a trip</button>
-          <button class="qp" onclick="goToChat('What should I pack?')">🧳 Packing list</button>
-          <button class="qp" onclick="goToChat('Recommend restaurants')">🍽️ Find food</button>
+  <div class="story-grid">
+    <div>
+      <div class="story-img">✈️</div>
+      <div class="story-pullquote">
+        <p>"The best trips aren't planned perfectly — they're planned honestly."</p>
+        <cite>— Margi & Samarth</cite>
+      </div>
+    </div>
+    <div class="story-copy">
+      <p>We're Margi and Samarth — two people who fell in love with each other, and then, somewhere between a lagoon in Moorea and a cliffside in Santorini, fell completely in love with travel.</p>
+      <p>We're not influencers. We don't have a ring light or a content strategy. What we do have is a notes app full of restaurant recommendations, a shared obsession with packing efficiently, and years of itinerary wisdom we kept giving away to friends anyway.</p>
+      <p>So we built En Route. Because the best travel content isn't aspirational — it's useful. Not "here's a beautiful photo of a place you'll never afford," but "here's exactly where to eat on Day 4 in Split, and yes, you need to book ahead."</p>
+      <p>If you've ever wanted to travel but felt overwhelmed by where to start — this is for you. We've done the research, made the mistakes, and found the magic. Now you don't have to.</p>
+      <div class="names">
+        <span class="nc nc-m">Margi</span>
+        <span class="nc nc-s">Samarth</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="values">
+    <div class="val">
+      <div class="val-icon">📍</div>
+      <div class="val-name">Real Itineraries</div>
+      <div class="val-body">Day-by-day plans from trips we've actually taken. No filler days, no vague "explore the city" nonsense.</div>
+    </div>
+    <div class="val">
+      <div class="val-icon">🍽️</div>
+      <div class="val-name">Honest Food Picks</div>
+      <div class="val-body">Every restaurant has been eaten at. One of us is vegetarian — so we always flag what works for both.</div>
+    </div>
+    <div class="val">
+      <div class="val-icon">✨</div>
+      <div class="val-name">AI Trip Planner</div>
+      <div class="val-body">Going somewhere we haven't? Our AI designs custom itineraries based on your dates, budget, and travel style.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ TRIPS ══ -->
+<section id="tab-trips" class="tab-section">
+  <div class="sec-eyebrow">Where we've been</div>
+  <h2 class="sec-title">Five trips.<br><em>Countless stories.</em></h2>
+  <p class="sec-body" style="margin-bottom:44px">Browse our destinations. Each comes with a full day-by-day itinerary, restaurant guide, and packing list — all inside the app.</p>
+
+  <div class="dest-grid">
+    <a class="dc au" href="app.html">
+      <div class="dc-band" style="background:linear-gradient(150deg,#001A19 0%,#00504D 50%,#0097A7 100%)">
+        <span class="dc-flag">🇵🇫</span>
+        <span class="dc-pill visited">✓ Been there</span>
+        <div class="dc-name">French <em>Polynesia</em></div>
+        <div class="dc-sub">Moorea & Tahiti · 7 days</div>
+      </div>
+      <div class="dc-body">
+        <div class="dc-desc">Overwater bungalows, impossibly clear lagoons, and the most memorable sunsets of our lives.</div>
+        <div class="dc-tags">
+          <span class="dtag">🤿 Snorkeling</span><span class="dtag">🏝️ Islands</span><span class="dtag">🐠 Marine life</span>
         </div>
+        <div class="dc-cta">View itinerary →</div>
       </div>
-      <div class="sec-row">
-        <span class="sec-lbl">My Trips</span>
-        <button class="btn-new" onclick="openSheet('trip')">+ New Trip</button>
-      </div>
-      <div id="trips-grid" class="trips-grid"></div>
-      <div id="trips-empty" class="empty-st hidden">
-        <span>🗺️</span>
-        <div style="font-size:15px;margin-bottom:16px">No trips yet.</div>
-        <button class="btn-new" onclick="openSheet('trip')">Plan your first trip</button>
-      </div>
-    </div>
+    </a>
 
-    <!-- TRIP DETAIL -->
-    <div id="view-trip" class="view hidden">
-      <div id="trip-hero"></div>
-      <div class="trip-tabs">
-        <button class="tab-btn active" data-tab="days">📅 Day by Day</button>
-        <button class="tab-btn" data-tab="food">🍽️ Where to Eat</button>
-        <button class="tab-btn" data-tab="outfits">👗 What to Wear</button>
+    <a class="dc au" href="app.html">
+      <div class="dc-band" style="background:linear-gradient(150deg,#1A0800 0%,#BF360C 50%,#FF8F00 100%)">
+        <span class="dc-flag">🇲🇽</span>
+        <span class="dc-pill visited">✓ Been there</span>
+        <div class="dc-name"><em>Mexico</em></div>
+        <div class="dc-sub">Cancun · Tulum · Playa del Carmen · 7 days</div>
       </div>
-      <div id="tab-days" class="tab-pane active">
-        <div id="days-list"></div>
-        <button class="btn-add-sec" onclick="openSheet('day')">+ Add Day</button>
-      </div>
-      <div id="tab-food" class="tab-pane">
-        <div id="food-list"></div>
-        <button class="btn-add-sec" onclick="openSheet('food')">+ Add Place</button>
-      </div>
-      <div id="tab-outfits" class="tab-pane">
-        <div id="outfits-list"></div>
-        <button class="btn-add-sec" onclick="openSheet('outfit')">+ Add Outfit</button>
-      </div>
-    </div>
-
-    <!-- CHAT -->
-    <div id="view-chat" class="view hidden">
-      <div class="chat-bar">
-        <label>Context:</label>
-        <select id="chat-sel" class="chat-sel" onchange="chatTripId=this.value">
-          <option value="">No trip selected</option>
-        </select>
-      </div>
-      <div class="chat-qps" id="chat-qps">
-        <button class="qp" onclick="setQP('Plan my itinerary day by day')">📅 Itinerary</button>
-        <button class="qp" onclick="setQP('Find the best restaurants and food spots')">🍽️ Restaurants</button>
-        <button class="qp" onclick="setQP('What should I pack and wear?')">👗 Packing</button>
-        <button class="qp" onclick="setQP('Give me insider travel tips')">💡 Tips</button>
-      </div>
-      <div id="chat-msgs"></div>
-      <div id="chat-in-bar">
-        <input id="chat-in" placeholder="Ask anything about your trip…" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendMsg()}">
-        <button id="chat-send" onclick="sendMsg()">↑</button>
-      </div>
-    </div>
-
-    <!-- SETTINGS -->
-    <div id="view-settings" class="view hidden">
-      <div class="stg-sec">
-        <div class="stg-card">
-          <div class="stg-user">
-            <img id="stg-av" src="" alt="You" width="48" height="48" style="border-radius:50%;border:2px solid var(--border)">
-            <div><div class="stg-uname" id="stg-name">—</div><div class="stg-uemail" id="stg-email">—</div></div>
-          </div>
+      <div class="dc-body">
+        <div class="dc-desc">Cenotes, tacos, and turquoise water. A week that moved between resort luxury and bohemian jungle.</div>
+        <div class="dc-tags">
+          <span class="dtag">🌊 Cenotes</span><span class="dtag">🌮 Street food</span><span class="dtag">🏖️ Beach</span>
         </div>
+        <div class="dc-cta">View itinerary →</div>
       </div>
-      <div class="stg-sec">
-        <div class="stg-sec-ttl">AI Configuration</div>
-        <div class="stg-card">
-          <div class="stg-field">
-            <label>Claude API Proxy URL</label>
-            <input type="url" id="api-url" placeholder="https://your-worker.workers.dev" oninput="saveApiUrl(this.value)">
-          </div>
+    </a>
+
+    <a class="dc au" href="app.html">
+      <div class="dc-band" style="background:linear-gradient(150deg,#000D1A 0%,#0D2E6E 50%,#42A5F5 100%)">
+        <span class="dc-flag">🇭🇷</span>
+        <span class="dc-pill visited">✓ Been there</span>
+        <div class="dc-name"><em>Croatia</em></div>
+        <div class="dc-sub">Dubrovnik · Split · Hvar · 7 days</div>
+      </div>
+      <div class="dc-body">
+        <div class="dc-desc">Medieval walls, island-hopping, and the most underrated seafood in Europe.</div>
+        <div class="dc-tags">
+          <span class="dtag">🏛️ Old Town</span><span class="dtag">⛵ Island hop</span><span class="dtag">🦞 Seafood</span>
         </div>
-        <div class="inst">
-          <h4>🔧 How to enable AI</h4>
-          1. Deploy <code>worker.js</code> to a free <a href="https://workers.cloudflare.com" target="_blank">Cloudflare Worker</a><br>
-          2. Add secret: <code>ANTHROPIC_API_KEY = your-key</code><br>
-          3. Paste the Worker URL above<br><br>
-          <strong>Firebase rules:</strong> Add to your Realtime Database rules:<br>
-          <code>"travelTrips":{"$uid":{".read":"$uid===auth.uid",".write":"$uid===auth.uid"}},</code><br>
-          <code>"travelPublic":{"$t":{".read":true,".write":"auth!=null"}}</code>
+        <div class="dc-cta">View itinerary →</div>
+      </div>
+    </a>
+
+    <a class="dc au" href="app.html">
+      <div class="dc-band" style="background:linear-gradient(150deg,#0A0A2E 0%,#1976D2 50%,#FFD740 100%)">
+        <span class="dc-flag">🇬🇷</span>
+        <span class="dc-pill visited">✓ Been there</span>
+        <div class="dc-name"><em>Greece</em></div>
+        <div class="dc-sub">Athens · Santorini · Mykonos · 7 days</div>
+      </div>
+      <div class="dc-body">
+        <div class="dc-desc">Blue domes, ancient ruins, and fava with capers from the island. A week we'd repeat on a loop.</div>
+        <div class="dc-tags">
+          <span class="dtag">🏺 History</span><span class="dtag">🌅 Sunsets</span><span class="dtag">🫒 Food</span>
         </div>
+        <div class="dc-cta">View itinerary →</div>
       </div>
-      <button class="btn-so" onclick="signOut()">Sign out</button>
-    </div>
+    </a>
+
+    <a class="dc au" href="app.html">
+      <div class="dc-band" style="background:linear-gradient(150deg,#1A0008 0%,#B71C1C 50%,#D63051 100%)">
+        <span class="dc-flag">🇯🇵</span>
+        <span class="dc-pill">✦ Manifesting</span>
+        <div class="dc-name"><em>Japan</em></div>
+        <div class="dc-sub">Tokyo · Kyoto · Osaka · 10 days</div>
+      </div>
+      <div class="dc-body">
+        <div class="dc-desc">The one we've been planning for two years. Ramen at midnight, temples at dawn. Coming this year.</div>
+        <div class="dc-tags">
+          <span class="dtag">🍜 Ramen</span><span class="dtag">⛩️ Temples</span><span class="dtag">🌸 Spring</span>
+        </div>
+        <div class="dc-cta">Follow along →</div>
+      </div>
+    </a>
   </div>
 
-  <!-- BOTTOM NAV -->
-  <nav id="bnav">
-    <button class="nb active" data-view="home"><span>🗺️</span><span>Trips</span></button>
-    <button class="nb" data-view="chat"><span>✨</span><span>AI Plan</span></button>
-    <button class="nb" data-view="settings"><span>⚙️</span><span>Settings</span></button>
-  </nav>
-</div>
-
-<!-- SHEETS -->
-<div id="sh-overlay" onclick="closeSheet()"></div>
-
-<div id="sh-trip" class="sheet">
-  <div class="sh-handle"></div>
-  <div class="sh-title" id="sh-trip-ttl">New Trip</div>
-  <div class="sh-form">
-    <input type="hidden" id="te-id">
-    <div class="fr"><div class="fl">Destination</div><input class="fi" id="t-name" placeholder="e.g. French Polynesia"></div>
-    <div class="fr"><div class="fl">Sub-destinations</div><input class="fi" id="t-sub" placeholder="e.g. Moorea & Tahiti"></div>
-    <div class="fr2">
-      <div class="fr"><div class="fl">Flag Emoji</div><input class="fi" id="t-flag" placeholder="🇵🇫" maxlength="4"></div>
-      <div class="fr"><div class="fl">Dates</div><input class="fi" id="t-dates" placeholder="Jun 2025"></div>
+  <div class="ai-strip">
+    <div>
+      <h3>Going somewhere <em>we haven't?</em></h3>
+      <p>Our AI planner designs custom day-by-day itineraries based on your destination, travel style, and how many days you have.</p>
     </div>
-    <div class="fr"><div class="fl">Tags (comma separated)</div><input class="fi" id="t-tags" placeholder="🏖️ Beach, 🤿 Snorkeling"></div>
-    <div class="ftog"><span>Already visited</span><label class="tgl"><input type="checkbox" id="t-visited"><span class="tgl-s"></span></label></div>
-    <div class="fr"><div class="fl">Colour Theme</div><div class="g-picker" id="gp-trip"></div></div>
-    <div class="f-actions"><button class="bs" onclick="closeSheet()">Cancel</button><button class="bp" onclick="saveTrip()">Save Trip</button></div>
+    <a class="ai-strip-btn" href="app.html">✨ Plan with AI</a>
   </div>
-</div>
+</section>
 
-<div id="sh-day" class="sheet">
-  <div class="sh-handle"></div>
-  <div class="sh-title" id="sh-day-ttl">Add Day</div>
-  <div class="sh-form">
-    <input type="hidden" id="de-id">
-    <div class="fr2">
-      <div class="fr"><div class="fl">Day Label</div><input class="fi" id="d-num" placeholder="Day 1"></div>
-      <div class="fr"><div class="fl">Icon</div><input class="fi" id="d-icon" placeholder="✈️" maxlength="4"></div>
-    </div>
-    <div class="fr2">
-      <div class="fr"><div class="fl">City (filter slug)</div><input class="fi" id="d-city" placeholder="tokyo"></div>
-      <div class="fr"><div class="fl">City (display)</div><input class="fi" id="d-city-lbl" placeholder="Tokyo"></div>
-    </div>
-    <div class="fr"><div class="fl">Title</div><input class="fi" id="d-title" placeholder="Arrival Night"></div>
-    <div class="fr"><div class="fl">Summary</div><input class="fi" id="d-sum" placeholder="Evening landing, first ramen"></div>
-    <div class="fr"><div class="fl">Highlights (one per line)</div><textarea class="fi" id="d-hl" rows="4" placeholder="Check in near Shinjuku&#10;Dinner at Omoide Yokocho"></textarea></div>
-    <div class="fr"><div class="fl">Description</div><textarea class="fi" id="d-desc" rows="4" placeholder="Tell the full story…"></textarea></div>
-    <div class="fr"><div class="fl">Tips (one per line)</div><textarea class="fi" id="d-tips" rows="3" placeholder="Keep tonight simple&#10;Get pesos before leaving"></textarea></div>
-    <div class="f-actions"><button class="bs" onclick="closeSheet()">Cancel</button><button class="bp" onclick="saveDay()">Save Day</button></div>
+<!-- ══ TABLE ══ -->
+<section id="tab-table" class="tab-section">
+  <div class="sec-eyebrow">Where we eat</div>
+  <h2 class="sec-title">The places we'd<br><em>go back for.</em></h2>
+  <p class="sec-body" style="margin-bottom:44px">Every restaurant here has been vetted personally. One of us is vegetarian — you'll see that flagged. Reservations noted where they matter.</p>
+
+  <div class="dest-filter">
+    <button class="df active" onclick="filterFood('all',event)">All destinations</button>
+    <button class="df" onclick="filterFood('fp',event)">🇵🇫 French Polynesia</button>
+    <button class="df" onclick="filterFood('mx',event)">🇲🇽 Mexico</button>
+    <button class="df" onclick="filterFood('hr',event)">🇭🇷 Croatia</button>
+    <button class="df" onclick="filterFood('gr',event)">🇬🇷 Greece</button>
   </div>
-</div>
 
-<div id="sh-food" class="sheet">
-  <div class="sh-handle"></div>
-  <div class="sh-title" id="sh-food-ttl">Add Place</div>
-  <div class="sh-form">
-    <input type="hidden" id="fe-id">
-    <div class="fr"><div class="fl">Restaurant Name</div><input class="fi" id="f-name" placeholder="Jikasei Mensho"></div>
-    <div class="fr2">
-      <div class="fr"><div class="fl">Area</div><input class="fi" id="f-area" placeholder="Shibuya"></div>
-      <div class="fr"><div class="fl">Cuisine</div><input class="fi" id="f-cuisine" placeholder="Ramen"></div>
-    </div>
-    <div class="fr"><div class="fl">Must-Try Dish</div><input class="fi" id="f-must" placeholder="Spicy vegan miso ramen"></div>
-    <div class="fr"><div class="fl">Meal Type</div><input class="fi" id="f-meal" placeholder="Lunch / Dinner"></div>
-    <div class="fr"><div class="fl">Rating</div>
-      <div class="star-row">
-        <button class="star-btn on" data-s="1" onclick="setRating(1)">★</button>
-        <button class="star-btn on" data-s="2" onclick="setRating(2)">★</button>
-        <button class="star-btn on" data-s="3" onclick="setRating(3)">★</button>
-        <button class="star-btn on" data-s="4" onclick="setRating(4)">★</button>
-        <button class="star-btn" data-s="5" onclick="setRating(5)">★</button>
+  <!-- French Polynesia -->
+  <div class="cb" data-country="fp">
+    <div class="cb-hd"><span class="cb-flag">🇵🇫</span><span class="cb-name">French Polynesia</span></div>
+    <div class="cb-intro">Dining in Polynesia is unhurried and better than you'd expect. Fresh tuna and poisson cru (raw fish in coconut milk) are the dishes to try within hours of landing.</div>
+    <div class="city-grp">
+      <div class="city-lbl">Moorea</div>
+      <div class="food-grid">
+        <div class="fc"><div class="fc-row"><div class="fc-name">Rudy's</div><div class="fc-stars">★★★★★</div></div><div class="fc-meta">📍 Hauru · Polynesian / Seafood</div><div class="fc-must">Poisson cru and grilled mahi-mahi — order both, no regrets.</div><div class="fc-badges"><span class="fb">Dinner</span><span class="fb fb-v">Veg options</span></div></div>
+        <div class="fc"><div class="fc-row"><div class="fc-name">Snack Mahana</div><div class="fc-stars">★★★★☆</div></div><div class="fc-meta">📍 Cook's Bay · Local / Casual</div><div class="fc-must">The lunch poisson cru with a fresh baguette. Go early — it sells out.</div><div class="fc-badges"><span class="fb">Lunch</span></div></div>
+        <div class="fc"><div class="fc-row"><div class="fc-name">Le Sunset</div><div class="fc-stars">★★★★★</div></div><div class="fc-meta">📍 West Coast · French / Views</div><div class="fc-must">Order anything grilled. The view at 6pm alone is worth the trip.</div><div class="fc-badges"><span class="fb">Dinner</span><span class="fb">Reserve</span></div></div>
       </div>
     </div>
-    <div class="ftog"><span>Vegetarian-friendly</span><label class="tgl"><input type="checkbox" id="f-veg"><span class="tgl-s"></span></label></div>
-    <div class="fr"><div class="fl">Veg Note</div><input class="fi" id="f-veg-lbl" placeholder="Fully vegetarian / Fish-forward"></div>
-    <div class="fr"><div class="fl">Your Note</div><textarea class="fi" id="f-note" rows="3" placeholder="Personal recommendation…"></textarea></div>
-    <div class="f-actions"><button class="bs" onclick="closeSheet()">Cancel</button><button class="bp" onclick="saveFood()">Save Place</button></div>
-  </div>
-</div>
-
-<div id="sh-outfit" class="sheet">
-  <div class="sh-handle"></div>
-  <div class="sh-title" id="sh-outfit-ttl">Add Outfit</div>
-  <div class="sh-form">
-    <input type="hidden" id="oe-id">
-    <div class="fr2">
-      <div class="fr"><div class="fl">Name</div><input class="fi" id="o-name" placeholder="Beach Day"></div>
-      <div class="fr"><div class="fl">Icon</div><input class="fi" id="o-icon" placeholder="👗" maxlength="4"></div>
-    </div>
-    <div class="fr"><div class="fl">Occasions (comma separated)</div><input class="fi" id="o-occ" placeholder="Beach, Active, Casual"></div>
-    <div class="fr"><div class="fl">When to Wear</div><input class="fi" id="o-when" placeholder="Snorkeling, lagoon tours, beach clubs"></div>
-    <div class="fr"><div class="fl">Description</div><textarea class="fi" id="o-desc" rows="4" placeholder="High-waisted bikini, linen cover-up…"></textarea></div>
-    <div class="fr"><div class="fl">Style Tip</div><input class="fi" id="o-tip" placeholder="Pack reef-safe sunscreen"></div>
-    <div class="fr"><div class="fl">Colour Theme</div><div class="g-picker" id="gp-outfit"></div></div>
-    <div class="f-actions"><button class="bs" onclick="closeSheet()">Cancel</button><button class="bp" onclick="saveOutfit()">Save Outfit</button></div>
-  </div>
-</div>
-
-<!-- SHARE -->
-<div id="share-mod">
-  <div class="share-card">
-    <div style="font-size:32px;margin-bottom:10px">🔗</div>
-    <h3>Share Trip</h3>
-    <p>Anyone with this link can view your trip — read only.</p>
-    <div class="share-link" id="share-link"></div>
-    <div class="share-btns">
-      <button class="bs" onclick="document.getElementById('share-mod').classList.remove('open')">Cancel</button>
-      <button class="bp" onclick="copyLink()">Copy Link</button>
+    <div class="city-grp">
+      <div class="city-lbl">Tahiti — Papeete</div>
+      <div class="food-grid">
+        <div class="fc"><div class="fc-row"><div class="fc-name">Place Vaiete Roulottes</div><div class="fc-stars">★★★★★</div></div><div class="fc-meta">📍 Papeete Waterfront · Food trucks</div><div class="fc-must">The famous Papeete food trucks — go after 7pm. Get the crepe and the steak frites.</div><div class="fc-badges"><span class="fb">Dinner</span><span class="fb fb-v">Veg options</span><span class="fb">Cash</span></div></div>
+        <div class="fc"><div class="fc-row"><div class="fc-name">Le Lotus</div><div class="fc-stars">★★★★★</div></div><div class="fc-meta">📍 InterContinental · Overwater fine dining</div><div class="fc-must">Splurge dinner. The tasting menu over the lagoon is genuinely special.</div><div class="fc-badges"><span class="fb">Dinner</span><span class="fb">Reserve ahead</span></div></div>
+      </div>
     </div>
   </div>
-</div>
+
+  <!-- Mexico -->
+  <div class="cb hidden" data-country="mx">
+    <div class="cb-hd"><span class="cb-flag">🇲🇽</span><span class="cb-name">Mexico</span></div>
+    <div class="cb-intro">Mexico's food scene is wildly underestimated. Beyond the tourist tacos (which are also great) there's serious cooking. Tulum in particular has become a destination for food, not just yoga.</div>
+    <div class="city-grp">
+      <div class="city-lbl">Tulum</div>
+      <div class="food-grid">
+        <div class="fc"><div class="fc-row"><div class="fc-name">Hartwood</div><div class="fc-stars">★★★★★</div></div><div class="fc-meta">📍 Tulum Jungle · Wood-fire / Mexican</div><div class="fc-must">Everything cooked over open fire. The grilled fish tacos are transcendent.</div><div class="fc-badges"><span class="fb">Dinner</span><span class="fb">Reserve weeks ahead</span></div></div>
+        <div class="fc"><div class="fc-row"><div class="fc-name">Gitano</div><div class="fc-stars">★★★★☆</div></div><div class="fc-meta">📍 Tulum Town · Mezcal bar</div><div class="fc-must">The mezcal cocktails are the point. Guacamole and quesadillas to absorb.</div><div class="fc-badges"><span class="fb">Evening</span><span class="fb fb-v">Vegetarian-friendly</span></div></div>
+        <div class="fc"><div class="fc-row"><div class="fc-name">El Tabano</div><div class="fc-stars">★★★★★</div></div><div class="fc-meta">📍 Tulum Beach Road · Organic / Mexican</div><div class="fc-must">Breakfast here is the move. Huevos rancheros in the jungle.</div><div class="fc-badges"><span class="fb">Breakfast</span><span class="fb fb-v">Veg-forward</span></div></div>
+      </div>
+    </div>
+    <div class="city-grp">
+      <div class="city-lbl">Cancun</div>
+      <div class="food-grid">
+        <div class="fc"><div class="fc-row"><div class="fc-name">La Habichuela</div><div class="fc-stars">★★★★★</div></div><div class="fc-meta">📍 Downtown · Yucatecan fine dining</div><div class="fc-must">The cocobichuela — shrimp and lobster in coconut curry. Order it.</div><div class="fc-badges"><span class="fb">Dinner</span><span class="fb">Classic Cancun</span></div></div>
+        <div class="fc"><div class="fc-row"><div class="fc-name">Tacos El Carboncito</div><div class="fc-stars">★★★★★</div></div><div class="fc-meta">📍 Multiple locations · Street tacos</div><div class="fc-must">Al pastor straight off the trompo. Go at 11pm.</div><div class="fc-badges"><span class="fb">Late night</span><span class="fb">Cash only</span></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Croatia -->
+  <div class="cb hidden" data-country="hr">
+    <div class="cb-hd"><span class="cb-flag">🇭🇷</span><span class="cb-name">Croatia</span></div>
+    <div class="cb-intro">Croatian food is about freshness and simplicity. Grilled fish, local olive oil, hand-rolled pasta, and wines you've never heard of that are spectacular. Find a konoba away from the tourist drag.</div>
+    <div class="city-grp">
+      <div class="city-lbl">Dubrovnik</div>
+      <div class="food-grid">
+        <div class="fc"><div class="fc-row"><div class="fc-name">Restaurant 360°</div><div class="fc-stars">★★★★★</div></div><div class="fc-meta">📍 City Walls · Fine dining / Seafood</div><div class="fc-must">The tasting menu at sunset with the walls lit behind you. The splurge night.</div><div class="fc-badges"><span class="fb">Dinner</span><span class="fb">Reserve</span></div></div>
+        <div class="fc"><div class="fc-row"><div class="fc-name">Konoba Dubrava</div><div class="fc-stars">★★★★★</div></div><div class="fc-meta">📍 Old Town · Traditional Croatian</div><div class="fc-must">Black risotto with squid ink. The truffle pasta if not doing seafood.</div><div class="fc-badges"><span class="fb">Dinner</span><span class="fb fb-v">Veg pasta available</span></div></div>
+      </div>
+    </div>
+    <div class="city-grp">
+      <div class="city-lbl">Split</div>
+      <div class="food-grid">
+        <div class="fc"><div class="fc-row"><div class="fc-name">Fife</div><div class="fc-stars">★★★★☆</div></div><div class="fc-meta">📍 Trumbićeva · Local institution</div><div class="fc-must">The fish is whatever came in that morning. Just say yes to what they recommend.</div><div class="fc-badges"><span class="fb">Lunch</span><span class="fb">No frills</span></div></div>
+        <div class="fc"><div class="fc-row"><div class="fc-name">Zinfandel Food & Wine</div><div class="fc-stars">★★★★★</div></div><div class="fc-meta">📍 Diocletian's Palace · Wine bar</div><div class="fc-must">Croatian natural wines. The cheese board pairs dangerously well.</div><div class="fc-badges"><span class="fb">Evening</span><span class="fb fb-v">Cheese plates</span></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Greece -->
+  <div class="cb hidden" data-country="gr">
+    <div class="cb-hd"><span class="cb-flag">🇬🇷</span><span class="cb-name">Greece</span></div>
+    <div class="cb-intro">Greek food divides into two worlds: tourist-trap taverna with soggy moussaka, and the real thing — which is exceptional. Fava, grilled octopus, dakos, and local wine. Simple, seasonal, perfect.</div>
+    <div class="city-grp">
+      <div class="city-lbl">Santorini</div>
+      <div class="food-grid">
+        <div class="fc"><div class="fc-row"><div class="fc-name">Selene</div><div class="fc-stars">★★★★★</div></div><div class="fc-meta">📍 Pyrgos · Fine dining / Santorinian</div><div class="fc-must">Fava with capers from the island. The tasting menu is the right call.</div><div class="fc-badges"><span class="fb">Dinner</span><span class="fb fb-v">Outstanding veg options</span><span class="fb">Reserve</span></div></div>
+        <div class="fc"><div class="fc-row"><div class="fc-name">Metaxy Mas</div><div class="fc-stars">★★★★★</div></div><div class="fc-meta">📍 Exo Gonia · Taverna / Local favourite</div><div class="fc-must">Best taverna on the island. Grilled aubergine and the tomato fritters.</div><div class="fc-badges"><span class="fb">Lunch</span><span class="fb fb-v">Veg-friendly</span></div></div>
+      </div>
+    </div>
+    <div class="city-grp">
+      <div class="city-lbl">Athens</div>
+      <div class="food-grid">
+        <div class="fc"><div class="fc-row"><div class="fc-name">Avocado</div><div class="fc-stars">★★★★☆</div></div><div class="fc-meta">📍 Monastiraki · Vegetarian / Vegan</div><div class="fc-must">100% plant-based. Best veggie bowl in Athens. Go for lunch.</div><div class="fc-badges"><span class="fb">Lunch</span><span class="fb fb-v">Fully vegetarian</span></div></div>
+        <div class="fc"><div class="fc-row"><div class="fc-name">Diporto Agoras</div><div class="fc-stars">★★★★★</div></div><div class="fc-meta">📍 Central Market · Old Athens taverna</div><div class="fc-must">A basement with no menu. They tell you what there is. Order everything.</div><div class="fc-badges"><span class="fb">Lunch</span><span class="fb">Cash only</span><span class="fb">Legendary</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ WEAR ══ -->
+<section id="tab-wear" class="tab-section">
+  <div class="sec-eyebrow">What we wear</div>
+  <h2 class="sec-title">Packed light.<br><em>Dressed well.</em></h2>
+  <p class="sec-body" style="margin-bottom:44px">Our outfit philosophy: one checked bag, no outfit repeats that feel like repeats. Every suggestion below is something one of us actually wore — and would wear again.</p>
+
+  <div class="wear-grid">
+    <div class="wc">
+      <div class="wc-thumb" style="background:linear-gradient(150deg,#001A19,#007A6A)">🩴</div>
+      <div class="wc-body">
+        <div class="wc-trip">🇵🇫 French Polynesia</div>
+        <div class="wc-name">Lagoon Days</div>
+        <div class="wc-tags"><span class="wt">Beach</span><span class="wt">Active</span></div>
+        <div class="wc-desc">High-waisted bikini, linen cover-up, reef-safe SPF. Slides that handle both sand and a motu lunch stop.</div>
+      </div>
+    </div>
+    <div class="wc">
+      <div class="wc-thumb" style="background:linear-gradient(150deg,#001A19,#004D40)">🌙</div>
+      <div class="wc-body">
+        <div class="wc-trip">🇵🇫 French Polynesia</div>
+        <div class="wc-name">Overwater Evening</div>
+        <div class="wc-tags"><span class="wt">Dinner</span><span class="wt">Sunset</span></div>
+        <div class="wc-desc">Silk slip dress in deep teal. Gold sandals. The bungalow provides the backdrop — you just show up.</div>
+      </div>
+    </div>
+    <div class="wc">
+      <div class="wc-thumb" style="background:linear-gradient(150deg,#1A0800,#BF360C)">🌵</div>
+      <div class="wc-body">
+        <div class="wc-trip">🇲🇽 Mexico</div>
+        <div class="wc-name">Tulum Jungle</div>
+        <div class="wc-tags"><span class="wt">Day</span><span class="wt">Bohemian</span></div>
+        <div class="wc-desc">White linen wide-legs, embroidered top, huarache sandals. Cenote-proof and Instagram-ready.</div>
+      </div>
+    </div>
+    <div class="wc">
+      <div class="wc-thumb" style="background:linear-gradient(150deg,#000D1A,#1565C0)">⛵</div>
+      <div class="wc-body">
+        <div class="wc-trip">🇭🇷 Croatia</div>
+        <div class="wc-name">Island Hop</div>
+        <div class="wc-tags"><span class="wt">Boat</span><span class="wt">Beach</span></div>
+        <div class="wc-desc">Navy stripe swimsuit, white linen shorts, canvas tote for the ferry. Sun hat you won't regret.</div>
+      </div>
+    </div>
+    <div class="wc">
+      <div class="wc-thumb" style="background:linear-gradient(150deg,#0A0A2E,#1565C0)">🌅</div>
+      <div class="wc-body">
+        <div class="wc-trip">🇬🇷 Greece</div>
+        <div class="wc-name">Oia Sunset</div>
+        <div class="wc-tags"><span class="wt">Evening</span><span class="wt">Statement</span></div>
+        <div class="wc-desc">Flowing ivory maxi, gold jewellery, strappy heeled sandals. You will feel like a main character. Lean in.</div>
+      </div>
+    </div>
+    <div class="wc">
+      <div class="wc-thumb" style="background:linear-gradient(150deg,#1A0A00,#5D3A00)">🏛️</div>
+      <div class="wc-body">
+        <div class="wc-trip">🇬🇷 Greece</div>
+        <div class="wc-name">Athens Days</div>
+        <div class="wc-tags"><span class="wt">Sightseeing</span><span class="wt">Comfortable</span></div>
+        <div class="wc-desc">Linen co-ord in terracotta, walking sandals, minimal crossbody. Comfortable enough for the Acropolis, chic enough for lunch after.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wear-cta">
+    <h3>Building your own <em>packing list?</em></h3>
+    <p>Open the app to save outfit ideas for your specific trip — add occasion tags and notes so you never over-pack (or under-dress) again.</p>
+    <a class="hb-p" href="app.html">👗 Open the app</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft-logo">En <em>Route</em></div>
+  <div>Real trips. Honest picks. A little AI magic.</div>
+  <div style="margin-top:14px">
+    <a href="app.html">Open App</a>
+    <span class="ft-sep">·</span>
+    <a href="#" onclick="scrollToTabs('story')">Our Story</a>
+    <span class="ft-sep">·</span>
+    <a href="#" onclick="scrollToTabs('trips')">Trips</a>
+    <span class="ft-sep">·</span>
+    <a href="#" onclick="scrollToTabs('table')">Table</a>
+    <span class="ft-sep">·</span>
+    <a href="#" onclick="scrollToTabs('wear')">Wear</a>
+  </div>
+  <div style="margin-top:20px;font-size:11px;opacity:.35">Made with love and too many flight miles.</div>
+</footer>
 
 <script>
-/* === FIREBASE === */
-firebase.initializeApp({
-  apiKey:"AIzaSyAYMZtdDSCKUxwQKMw6WUhTSKA_kQ6oP8k",
-  authDomain:"travel-a259c.firebaseapp.com",
-  databaseURL:"https://travel-a259c-default-rtdb.firebaseio.com",
-  projectId:"travel-a259c",
-  storageBucket:"travel-a259c.firebasestorage.app",
-  messagingSenderId:"406224865448",
-  appId:"1:406224865448:web:70704fc98cdb97b8a85a9d"
-});
-const auth = firebase.auth();
-const db   = firebase.database();
-
-/* === STATE === */
-let uid = null, trips = {}, currentTripId = null, currentRating = 4;
-let chatTripId = '', pendingPlan = null, viewStack = [], currentView = 'home';
-let tripGrad = '', outfitGrad = '';
-let apiUrl = localStorage.getItem('travel_api_url') || '';
-
-/* === GRADIENTS === */
-const GS = [
-  {n:'Teal',   g:'linear-gradient(150deg,#001A19 0%,#00504D 45%,#26C6DA 100%)'},
-  {n:'Sunset', g:'linear-gradient(150deg,#1A0800 0%,#BF360C 45%,#FF8F00 100%)'},
-  {n:'Ocean',  g:'linear-gradient(150deg,#000D1A 0%,#1565C0 45%,#42A5F5 100%)'},
-  {n:'Aegean', g:'linear-gradient(150deg,#0A0A2E 0%,#1976D2 45%,#FFD740 100%)'},
-  {n:'Crimson',g:'linear-gradient(150deg,#1A0008 0%,#B71C1C 45%,#D63051 100%)'},
-  {n:'Forest', g:'linear-gradient(150deg,#0A1A0A 0%,#2E7D32 45%,#66BB6A 100%)'},
-  {n:'Dusk',   g:'linear-gradient(150deg,#0A0014 0%,#4A148C 45%,#CE93D8 100%)'},
-  {n:'Rose',   g:'linear-gradient(150deg,#1A000A 0%,#880E4F 45%,#F48FB1 100%)'},
-];
-
-function initGP(id, active) {
-  document.getElementById(id).innerHTML = GS.map((g,i)=>
-    `<div class="g-sw${g.g===active?' sel':''}" style="background:${g.g}" title="${g.n}" onclick="pickG('${id}',${i})"></div>`
-  ).join('');
-}
-function pickG(id, i) {
-  document.querySelectorAll(`#${id} .g-sw`).forEach((s,j)=>s.classList.toggle('sel',j===i));
-  if(id==='gp-trip') tripGrad=GS[i].g;
-  else outfitGrad=GS[i].g;
-}
-
-/* === AUTH === */
-auth.onAuthStateChanged(user => {
-  if (user) {
-    uid = user.uid;
-    document.getElementById('auth').style.display='none';
-    document.getElementById('app').classList.remove('hidden');
-    const name = user.displayName?.split(' ')[0]||'Traveller';
-    const h = new Date().getHours();
-    document.getElementById('g-name').textContent =
-      `${h<12?'Good morning':h<17?'Good afternoon':'Good evening'}, ${name} ✈️`;
-    if (user.photoURL) {
-      ['avatar','stg-av'].forEach(id=>{
-        const el=document.getElementById(id);
-        if(el){el.src=user.photoURL;el.style.display='';}
-      });
-    }
-    document.getElementById('stg-name').textContent  = user.displayName||'—';
-    document.getElementById('stg-email').textContent = user.email||'—';
-    const ai = document.getElementById('api-url');
-    if(ai) ai.value = apiUrl;
-    loadTrips();
-    const p = new URLSearchParams(location.search);
-    if(p.get('share')) loadShared(p.get('share'));
-  } else {
-    document.getElementById('auth').style.display='';
-    document.getElementById('app').classList.add('hidden');
-    trips={};
-  }
-});
-
-function signIn(){ auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(console.error); }
-function signOut(){ auth.signOut(); }
-function saveApiUrl(v){ apiUrl=v; localStorage.setItem('travel_api_url',v); }
-
-/* === NAVIGATION === */
-function navigate(v, push=true) {
-  if(push && v!==currentView) viewStack.push(currentView);
-  currentView = v;
-  document.querySelectorAll('.view').forEach(el=>el.classList.remove('active'));
-  document.getElementById('view-'+v)?.classList.add('active');
-  document.querySelectorAll('.nb').forEach(b=>b.classList.toggle('active',b.dataset.view===v));
-  const back  = document.getElementById('btn-back');
-  const share = document.getElementById('btn-share');
-  const title = document.getElementById('hdr-title');
-  back.classList.toggle('hidden', v!=='trip');
-  share.classList.toggle('hidden', v!=='trip');
-  const labels={home:'En Route',trip:trips[currentTripId]?.name||'Trip',chat:'AI Planner',settings:'Settings'};
-  title.textContent = labels[v]||'En Route';
-}
-
-function goBack(){ navigate(viewStack.pop()||'home',false); }
-function goToChat(msg){ navigate('chat'); setTimeout(()=>setQP(msg),80); }
-function setQP(msg){ const i=document.getElementById('chat-in'); i.value=msg; i.focus(); }
-
-document.querySelectorAll('.nb').forEach(b=>b.addEventListener('click',()=>navigate(b.dataset.view)));
-document.querySelectorAll('.tab-btn').forEach(btn=>{
-  btn.addEventListener('click',()=>{
-    document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
-    btn.classList.add('active');
-    document.querySelectorAll('.tab-pane').forEach(p=>{
-      p.classList.toggle('active',p.id==='tab-'+btn.dataset.tab);
-    });
-  });
-});
-
-/* === FIREBASE CRUD === */
-function tRef()   { return db.ref('travelTrips/'+uid); }
-function trRef(id){ return db.ref('travelTrips/'+uid+'/'+id); }
-
-function loadTrips(){
-  tRef().on('value', snap=>{
-    trips = snap.val()||{};
-    renderTrips();
-    if(currentTripId && trips[currentTripId] && currentView==='trip'){
-      renderDays(trips[currentTripId].days||{});
-      renderFood(trips[currentTripId].food||{});
-      renderOutfits(trips[currentTripId].outfits||{});
-    }
-    refreshChatSel();
+function showTab(id) {
+  document.querySelectorAll('.tab-section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tn, .nl').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + id)?.classList.add('active');
+  document.querySelectorAll('.tn, .nl').forEach(b => {
+    if (b.getAttribute('onclick')?.includes("'" + id + "'")) b.classList.add('active');
   });
 }
 
-function refreshChatSel(){
-  const sel = document.getElementById('chat-sel');
-  const prev = sel.value;
-  sel.innerHTML = '<option value="">No trip selected</option>' +
-    Object.entries(trips).map(([id,t])=>
-      `<option value="${id}"${id===prev?' selected':''}>${t.name||'Trip'}</option>`
-    ).join('');
-  chatTripId = sel.value;
+function scrollToTabs(id) {
+  showTab(id);
+  document.getElementById('tabs-nav').scrollIntoView({behavior:'smooth'});
 }
 
-/* === TRIPS === */
-function renderTrips(){
-  const grid = document.getElementById('trips-grid');
-  const empty = document.getElementById('trips-empty');
-  const list  = Object.entries(trips);
-  if(!list.length){ grid.innerHTML=''; empty.classList.remove('hidden'); return; }
-  empty.classList.add('hidden');
-  grid.innerHTML = list.map(([id,t])=>`
-    <div class="tc au" onclick="openTrip('${id}')">
-      <div class="tc-band" style="background:${t.gradient||GS[0].g}">
-        <span class="tc-flag">${t.flag||'✈️'}</span>
-        <div class="tc-name">${t.name||'Trip'}</div>
-        <div class="tc-sub">${t.sub||''}</div>
-      </div>
-      <div class="tc-body">
-        <span class="sp ${t.status==='visited'?'sp-v':'sp-u'}">${t.status==='visited'?'✓ Visited':'✦ Planning'}</span>
-      </div>
-      <div class="tc-menu" onclick="event.stopPropagation()">
-        <button class="kb-btn" onclick="toggleKB('${id}')">⋯</button>
-        <div class="kb-menu" id="kb-${id}">
-          <button class="kb-item" onclick="editTrip('${id}')">✏️ Edit</button>
-          <button class="kb-item" onclick="openShare('${id}')">🔗 Share</button>
-          <button class="kb-item del" onclick="delTrip('${id}')">🗑️ Delete</button>
-        </div>
-      </div>
-    </div>`).join('');
-}
-
-function toggleKB(id){
-  const m=document.getElementById('kb-'+id);
-  const was=m.classList.contains('open');
-  document.querySelectorAll('.kb-menu').forEach(x=>x.classList.remove('open'));
-  if(!was) m.classList.add('open');
-}
-document.addEventListener('click',()=>document.querySelectorAll('.kb-menu').forEach(m=>m.classList.remove('open')));
-
-function openTrip(id){
-  currentTripId=id;
-  const t=trips[id];
-  if(!t) return;
-  renderHero(t);
-  renderDays(t.days||{});
-  renderFood(t.food||{});
-  renderOutfits(t.outfits||{});
-  document.querySelectorAll('.tab-btn').forEach((b,i)=>b.classList.toggle('active',i===0));
-  document.querySelectorAll('.tab-pane').forEach((p,i)=>p.classList.toggle('active',i===0));
-  navigate('trip');
-}
-
-function renderHero(t){
-  document.getElementById('trip-hero').innerHTML=`
-    <div class="th-inner" style="background:${t.gradient||GS[0].g}">
-      <span class="th-flag">${t.flag||'✈️'}</span>
-      <div class="th-name">${t.name||'Trip'}</div>
-      <div class="th-sub">${[t.sub,t.dates].filter(Boolean).join(' · ')}</div>
-      ${(t.tags||[]).length?`<div class="th-tags">${t.tags.map(tag=>`<span class="th-tag">${tag}</span>`).join('')}</div>`:''}
-    </div>`;
-  document.getElementById('hdr-title').textContent=t.name||'Trip';
-}
-
-/* === TRIP SHEET === */
-function openSheet(type, data={}){
-  tripGrad   = data.gradient||GS[0].g;
-  outfitGrad = data.gradient||GS[3].g;
-  initGP('gp-trip',   tripGrad);
-  initGP('gp-outfit', outfitGrad);
-  if(type==='trip'){
-    document.getElementById('sh-trip-ttl').textContent = data.id?'Edit Trip':'New Trip';
-    document.getElementById('te-id').value    = data.id||'';
-    document.getElementById('t-name').value   = data.name||'';
-    document.getElementById('t-sub').value    = data.sub||'';
-    document.getElementById('t-flag').value   = data.flag||'';
-    document.getElementById('t-dates').value  = data.dates||'';
-    document.getElementById('t-tags').value   = (data.tags||[]).join(', ');
-    document.getElementById('t-visited').checked = data.status==='visited';
-    if(data.gradient){ const i=GS.findIndex(g=>g.g===data.gradient); if(i>=0) pickG('gp-trip',i); }
-  } else if(type==='day'){
-    document.getElementById('sh-day-ttl').textContent = data.id?'Edit Day':'Add Day';
-    document.getElementById('de-id').value    = data.id||'';
-    document.getElementById('d-num').value    = data.dayNum||`Day ${Object.keys(trips[currentTripId]?.days||{}).length+1}`;
-    document.getElementById('d-icon').value   = data.icon||'📍';
-    document.getElementById('d-city').value   = data.city||'';
-    document.getElementById('d-city-lbl').value = data.cityLabel||'';
-    document.getElementById('d-title').value  = data.title||'';
-    document.getElementById('d-sum').value    = data.summary||'';
-    document.getElementById('d-hl').value     = (data.highlights||[]).join('\n');
-    document.getElementById('d-desc').value   = data.description||'';
-    document.getElementById('d-tips').value   = (data.tips||[]).join('\n');
-  } else if(type==='food'){
-    document.getElementById('sh-food-ttl').textContent = data.id?'Edit Place':'Add Place';
-    document.getElementById('fe-id').value    = data.id||'';
-    document.getElementById('f-name').value   = data.name||'';
-    document.getElementById('f-area').value   = data.area||'';
-    document.getElementById('f-cuisine').value= data.cuisine||'';
-    document.getElementById('f-must').value   = data.mustTry||'';
-    document.getElementById('f-meal').value   = data.meal||'';
-    document.getElementById('f-note').value   = data.note||'';
-    document.getElementById('f-veg').checked  = !!data.veg;
-    document.getElementById('f-veg-lbl').value= data.vegLabel||'';
-    setRating(data.rating||4);
-  } else if(type==='outfit'){
-    document.getElementById('sh-outfit-ttl').textContent = data.id?'Edit Outfit':'Add Outfit';
-    document.getElementById('oe-id').value    = data.id||'';
-    document.getElementById('o-name').value   = data.name||'';
-    document.getElementById('o-icon').value   = data.icon||'👗';
-    document.getElementById('o-occ').value    = (data.occasions||[]).join(', ');
-    document.getElementById('o-when').value   = data.when||'';
-    document.getElementById('o-desc').value   = data.desc||'';
-    document.getElementById('o-tip').value    = data.tip||'';
-    if(data.gradient){ const i=GS.findIndex(g=>g.g===data.gradient); if(i>=0) pickG('gp-outfit',i); }
-  }
-  document.getElementById('sh-overlay').classList.add('open');
-  document.getElementById('sh-'+type).classList.add('open');
-}
-
-function closeSheet(){
-  document.getElementById('sh-overlay').classList.remove('open');
-  document.querySelectorAll('.sheet').forEach(s=>s.classList.remove('open'));
-}
-
-function saveTrip(){
-  const id=document.getElementById('te-id').value;
-  const d={
-    name:document.getElementById('t-name').value.trim()||'New Trip',
-    sub:document.getElementById('t-sub').value.trim(),
-    flag:document.getElementById('t-flag').value.trim()||'✈️',
-    dates:document.getElementById('t-dates').value.trim(),
-    tags:document.getElementById('t-tags').value.split(',').map(s=>s.trim()).filter(Boolean),
-    status:document.getElementById('t-visited').checked?'visited':'upcoming',
-    gradient:tripGrad||GS[0].g,
-    updatedAt:new Date().toISOString()
-  };
-  if(id) trRef(id).update(d);
-  else { d.createdAt=new Date().toISOString(); tRef().push(d); }
-  closeSheet();
-}
-function editTrip(id){ const t=trips[id]; if(t) openSheet('trip',{...t,id}); }
-function delTrip(id){
-  if(!confirm('Delete this trip?')) return;
-  trRef(id).remove();
-  if(currentTripId===id){ currentTripId=null; navigate('home'); }
-}
-
-/* === DAYS === */
-function saveDay(){
-  if(!currentTripId) return;
-  const id=document.getElementById('de-id').value;
-  const d={
-    dayNum:document.getElementById('d-num').value.trim(),
-    icon:document.getElementById('d-icon').value.trim()||'📍',
-    city:document.getElementById('d-city').value.trim().toLowerCase(),
-    cityLabel:document.getElementById('d-city-lbl').value.trim(),
-    title:document.getElementById('d-title').value.trim(),
-    summary:document.getElementById('d-sum').value.trim(),
-    highlights:document.getElementById('d-hl').value.split('\n').filter(Boolean),
-    description:document.getElementById('d-desc').value.trim(),
-    tips:document.getElementById('d-tips').value.split('\n').filter(Boolean),
-    ts:Date.now()
-  };
-  const base=`travelTrips/${uid}/${currentTripId}/days`;
-  if(id) db.ref(base+'/'+id).update(d); else db.ref(base).push(d);
-  closeSheet();
-}
-function editDay(id){ const d=trips[currentTripId]?.days?.[id]; if(d) openSheet('day',{...d,id}); }
-function delDay(id){ if(confirm('Delete this day?')) db.ref(`travelTrips/${uid}/${currentTripId}/days/${id}`).remove(); }
-
-function renderDays(days){
-  const list=document.getElementById('days-list');
-  const es=Object.entries(days).sort((a,b)=>(a[1].ts||0)-(b[1].ts||0));
-  if(!es.length){ list.innerHTML='<div class="load">No days yet. Add your first day →</div>'; return; }
-  list.innerHTML=es.map(([id,d])=>`
-    <div class="cc au">
-      <div class="cc-actions">
-        <button class="ib" onclick="editDay('${id}')">✏️</button>
-        <button class="ib del" onclick="delDay('${id}')">🗑️</button>
-      </div>
-      <div class="cc-num">${d.dayNum||''} ${d.cityLabel?'· '+d.cityLabel:''}</div>
-      <span class="cc-icon">${d.icon||'📍'}</span>
-      <div class="cc-title">${d.title||'Untitled day'}</div>
-      <div class="cc-sum">${d.summary||''}</div>
-      ${d.highlights?.length?`<ul class="cc-hl">${d.highlights.map(h=>`<li>${h}</li>`).join('')}</ul>`:''}
-    </div>`).join('');
-}
-
-/* === FOOD === */
-function setRating(n){
-  currentRating=n;
-  document.querySelectorAll('.star-btn').forEach(s=>s.classList.toggle('on',+s.dataset.s<=n));
-}
-function saveFood(){
-  if(!currentTripId) return;
-  const id=document.getElementById('fe-id').value;
-  const d={
-    name:document.getElementById('f-name').value.trim(),
-    area:document.getElementById('f-area').value.trim(),
-    cuisine:document.getElementById('f-cuisine').value.trim(),
-    mustTry:document.getElementById('f-must').value.trim(),
-    meal:document.getElementById('f-meal').value.trim(),
-    note:document.getElementById('f-note').value.trim(),
-    veg:document.getElementById('f-veg').checked,
-    vegLabel:document.getElementById('f-veg-lbl').value.trim(),
-    rating:currentRating,
-    ts:Date.now()
-  };
-  const base=`travelTrips/${uid}/${currentTripId}/food`;
-  if(id) db.ref(base+'/'+id).update(d); else db.ref(base).push(d);
-  closeSheet();
-}
-function editFood(id){ const f=trips[currentTripId]?.food?.[id]; if(f) openSheet('food',{...f,id}); }
-function delFood(id){ if(confirm('Delete this place?')) db.ref(`travelTrips/${uid}/${currentTripId}/food/${id}`).remove(); }
-
-function renderFood(food){
-  const list=document.getElementById('food-list');
-  const es=Object.entries(food).sort((a,b)=>(b[1].rating||0)-(a[1].rating||0));
-  if(!es.length){ list.innerHTML='<div class="load">No restaurants yet →</div>'; return; }
-  const stars=n=>'★'.repeat(n)+'☆'.repeat(5-n);
-  list.innerHTML=es.map(([id,f])=>`
-    <div class="cc au">
-      <div class="cc-actions">
-        <button class="ib" onclick="editFood('${id}')">✏️</button>
-        <button class="ib del" onclick="delFood('${id}')">🗑️</button>
-      </div>
-      <div class="fc-name">${f.name||'Restaurant'}</div>
-      <div class="fc-meta">📍 ${[f.area,f.cuisine].filter(Boolean).join(' · ')} · ${stars(f.rating||4)}</div>
-      <div class="fc-must">${f.mustTry||''}</div>
-      <div class="fc-badges">
-        ${f.meal?`<span class="fb">${f.meal}</span>`:''}
-        ${f.vegLabel?`<span class="fb ${f.veg?'fb-v':''}">${f.vegLabel}</span>`:''}
-      </div>
-      ${f.note?`<div class="fc-note">${f.note}</div>`:''}
-    </div>`).join('');
-}
-
-/* === OUTFITS === */
-function saveOutfit(){
-  if(!currentTripId) return;
-  const id=document.getElementById('oe-id').value;
-  const d={
-    name:document.getElementById('o-name').value.trim(),
-    icon:document.getElementById('o-icon').value.trim()||'👗',
-    occasions:document.getElementById('o-occ').value.split(',').map(s=>s.trim()).filter(Boolean),
-    when:document.getElementById('o-when').value.trim(),
-    desc:document.getElementById('o-desc').value.trim(),
-    tip:document.getElementById('o-tip').value.trim(),
-    gradient:outfitGrad||GS[3].g,
-    ts:Date.now()
-  };
-  const base=`travelTrips/${uid}/${currentTripId}/outfits`;
-  if(id) db.ref(base+'/'+id).update(d); else db.ref(base).push(d);
-  closeSheet();
-}
-function editOutfit(id){ const o=trips[currentTripId]?.outfits?.[id]; if(o) openSheet('outfit',{...o,id}); }
-function delOutfit(id){ if(confirm('Delete this outfit?')) db.ref(`travelTrips/${uid}/${currentTripId}/outfits/${id}`).remove(); }
-
-function renderOutfits(outfits){
-  const list=document.getElementById('outfits-list');
-  const es=Object.entries(outfits).sort((a,b)=>(a[1].ts||0)-(b[1].ts||0));
-  if(!es.length){ list.innerHTML='<div class="load">No outfits yet →</div>'; return; }
-  list.innerHTML=es.map(([id,o])=>`
-    <div class="oc au">
-      <div class="oc-thumb" style="background:${o.gradient||GS[0].g}">
-        <span class="oc-icon">${o.icon||'👗'}</span>
-      </div>
-      <div class="oc-body">
-        <div class="oc-actions">
-          <button class="ib" onclick="editOutfit('${id}')">✏️</button>
-          <button class="ib del" onclick="delOutfit('${id}')">🗑️</button>
-        </div>
-        <div class="oc-name">${o.name||'Outfit'}</div>
-        <div class="occ-tags">${(o.occasions||[]).map(oc=>`<span class="occ-tag">${oc}</span>`).join('')}</div>
-        <div class="oc-when">${o.when||''}</div>
-        <div class="oc-desc">${o.desc||''}</div>
-      </div>
-    </div>`).join('');
-}
-
-/* === SHARING === */
-function openShare(tripId){
-  const id=tripId||currentTripId;
-  if(!id||!trips[id]) return;
-  let token=trips[id].shareToken;
-  if(!token){
-    token=Math.random().toString(36).substr(2,8).toUpperCase();
-    trRef(id).update({shareToken:token});
-    db.ref('travelPublic/'+token).set({...trips[id],shareToken:token,ownerUid:uid,tripId:id});
-  }
-  const url=`${location.origin}${location.pathname}?share=${token}`;
-  document.getElementById('share-link').textContent=url;
-  document.getElementById('share-mod').classList.add('open');
-}
-function copyLink(){
-  const text=document.getElementById('share-link').textContent;
-  navigator.clipboard.writeText(text).then(()=>{
-    const btn=document.querySelector('#share-mod .bp');
-    btn.textContent='✓ Copied!';
-    setTimeout(()=>btn.textContent='Copy Link',2000);
+function filterFood(key, e) {
+  document.querySelectorAll('.df').forEach(b => b.classList.remove('active'));
+  e.target.classList.add('active');
+  document.querySelectorAll('.cb').forEach(el => {
+    el.classList.toggle('hidden', key !== 'all' && el.dataset.country !== key);
   });
 }
 
-function loadShared(token){
-  db.ref('travelPublic/'+token).once('value',snap=>{
-    const t=snap.val();
-    if(!t) return;
-    renderHero(t);
-    renderDays(t.days||{});
-    renderFood(t.food||{});
-    renderOutfits(t.outfits||{});
-    navigate('trip',false);
-    // Hide edit buttons for read-only view
-    setTimeout(()=>{
-      document.querySelectorAll('.cc-actions,.oc-actions').forEach(el=>el.style.display='none');
-      document.querySelectorAll('.btn-add-sec').forEach(el=>el.style.display='none');
-    },100);
-  });
-}
-
-/* === AI CHAT === */
-function appendMsg(role, text, plan=null){
-  const msgs=document.getElementById('chat-msgs');
-  const div=document.createElement('div');
-  div.className=`cm ${role}`;
-  div.innerHTML=`<div class="cb">${text.replace(/\n/g,'<br>')}</div>`;
-  if(plan){
-    const btn=document.createElement('button');
-    btn.className='apply-btn';
-    const parts=[];
-    if(plan.days?.length) parts.push(`${plan.days.length} day${plan.days.length>1?'s':''}`);
-    if(plan.food?.length) parts.push(`${plan.food.length} restaurant${plan.food.length>1?'s':''}`);
-    if(plan.outfits?.length) parts.push(`${plan.outfits.length} outfit${plan.outfits.length>1?'s':''}`);
-    btn.textContent=`✦ Add to trip: ${parts.join(', ')}`;
-    btn.onclick=()=>applyPlan(plan,btn);
-    div.appendChild(btn);
-  }
-  msgs.appendChild(div);
-  msgs.scrollTop=msgs.scrollHeight;
-}
-
-function applyPlan(plan, btn){
-  const id=chatTripId||currentTripId;
-  if(!id){ alert('Select a trip first.'); return; }
-  const base=`travelTrips/${uid}/${id}`;
-  const now=Date.now();
-  if(plan.days?.length)    plan.days.forEach((d,i)=>db.ref(base+'/days').push({...d,ts:now+i}));
-  if(plan.food?.length)    plan.food.forEach((f,i)=>db.ref(base+'/food').push({...f,ts:now+i}));
-  if(plan.outfits?.length) plan.outfits.forEach((o,i)=>db.ref(base+'/outfits').push({...o,ts:now+i}));
-  btn.textContent='✓ Added!';
-  btn.disabled=true;
-  btn.style.background='#C8E6C9';
-}
-
-async function sendMsg(){
-  const input=document.getElementById('chat-in');
-  const msg=input.value.trim();
-  if(!msg) return;
-  input.value='';
-  appendMsg('u',msg);
-  if(!apiUrl){ appendMsg('ai','To enable AI, add your proxy URL in Settings → AI Configuration.'); return; }
-  const tripCtx=trips[chatTripId]||null;
-  const typingEl=document.createElement('div');
-  typingEl.className='typing au';
-  typingEl.innerHTML='<span class="td"></span><span class="td"></span><span class="td"></span>';
-  document.getElementById('chat-msgs').appendChild(typingEl);
-  document.getElementById('chat-msgs').scrollTop=9999;
-  try {
-    const res=await fetch(apiUrl,{
-      method:'POST',
-      headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({message:msg, tripContext:tripCtx?{name:tripCtx.name,sub:tripCtx.sub,dates:tripCtx.dates}:null})
-    });
-    typingEl.remove();
-    const data=await res.json();
-    appendMsg('ai',data.reply||data.text||'Got it!',data.plan||null);
-  } catch(e){
-    typingEl.remove();
-    appendMsg('ai','Something went wrong. Check your proxy URL in Settings.');
-  }
-}
-
+const hash = location.hash.replace('#','');
+if (['story','trips','table','wear'].includes(hash)) showTab(hash);
 </script>
 </body>
 </html>
