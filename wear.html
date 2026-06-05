@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What to Wear — En Route</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#F2EDE6;--white:#FFFDF9;--ink:#1A1814;--ink-mid:#6B6560;--ink-light:#AAA49E;
+  --border:#E4DDD5;--green:#1E3A2A;--gold:#B8894A;--r:14px;--r-lg:22px;
+  --sh:0 2px 12px rgba(30,20,10,.06);--sh-h:0 12px 44px rgba(30,20,10,.12);
+}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--ink)}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;height:58px;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 32px;background:rgba(30,58,42,.96);backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(184,137,74,.2)}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:400;color:#fff;letter-spacing:-.3px;text-decoration:none}
+.nav-logo em{font-style:italic;color:#C8A87A}
+.nav-links{display:flex;gap:4px}
+.nl{color:rgba(255,255,255,.55);font-family:'DM Sans',sans-serif;font-size:13px;
+  padding:7px 14px;border-radius:100px;transition:all .2s;text-decoration:none}
+.nl:hover,.nl.active{color:#fff;background:rgba(255,255,255,.12)}
+.nav-cta{background:var(--gold);color:#fff;border:none;border-radius:100px;padding:9px 20px;
+  font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;cursor:pointer;text-decoration:none;transition:opacity .15s}
+.nav-cta:hover{opacity:.85}
+@media(max-width:640px){nav{padding:0 16px}.nav-links{display:none}}
+
+.page-hero{padding:120px 24px 64px;background:linear-gradient(160deg,#0D1F14 0%,#1E3A2A 60%,#2A4A35 100%);text-align:center}
+.ph-eyebrow{font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:rgba(200,168,122,.7);margin-bottom:14px}
+.ph-title{font-family:'Cormorant Garamond',serif;font-size:clamp(48px,7vw,80px);font-weight:300;color:#fff;line-height:.9;letter-spacing:-2px}
+.ph-title em{font-style:italic;color:#C8A87A}
+.ph-sub{font-size:15px;color:rgba(255,255,255,.45);margin-top:16px;max-width:480px;margin-left:auto;margin-right:auto;line-height:1.8}
+
+main{max-width:1100px;margin:0 auto;padding:72px 24px 96px}
+
+.dest-filter{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:52px}
+.df{background:var(--white);border:1.5px solid var(--border);border-radius:100px;
+  padding:8px 18px;font-size:13px;cursor:pointer;font-family:'DM Sans',sans-serif;
+  transition:all .15s;color:var(--ink-mid)}
+.df.active,.df:hover{background:var(--green);border-color:var(--green);color:#fff}
+
+.wear-group{margin-bottom:52px}
+.wear-group.hidden{display:none}
+.wg-hd{display:flex;align-items:baseline;gap:14px;padding-bottom:14px;
+  border-bottom:2px solid var(--border);margin-bottom:24px}
+.wg-flag{font-size:28px}
+.wg-name{font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:300;letter-spacing:-.5px}
+
+.wear-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.wc{background:var(--white);border:1px solid var(--border);border-radius:var(--r-lg);
+  overflow:hidden;box-shadow:var(--sh);transition:transform .2s,box-shadow .2s}
+.wc:hover{transform:translateY(-3px);box-shadow:var(--sh-h)}
+.wc-thumb{height:120px;display:flex;align-items:center;justify-content:center;font-size:40px}
+.wc-body{padding:14px 16px 18px}
+.wc-occ{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+.wc-name{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;margin-bottom:7px}
+.wc-tags{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px}
+.wt{font-size:10px;padding:3px 10px;border-radius:100px;background:var(--bg);
+  color:var(--ink-mid);border:1px solid var(--border)}
+.wc-desc{font-size:12px;color:var(--ink-mid);line-height:1.65}
+
+.cta-box{margin-top:64px;text-align:center;padding:56px 24px;
+  background:var(--white);border-radius:var(--r-lg);border:1px solid var(--border);box-shadow:var(--sh)}
+.cta-box h3{font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:300;margin-bottom:10px}
+.cta-box h3 em{font-style:italic;color:var(--green)}
+.cta-box p{font-size:14px;color:var(--ink-mid);margin-bottom:28px;line-height:1.8;max-width:420px;margin-left:auto;margin-right:auto}
+.cta-btn{background:var(--gold);color:#fff;border:none;border-radius:100px;padding:14px 32px;
+  font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;cursor:pointer;
+  text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:opacity .15s}
+.cta-btn:hover{opacity:.85}
+
+footer{background:var(--green);color:rgba(255,255,255,.45);text-align:center;padding:52px 24px;font-size:13px;line-height:2.4}
+footer a{color:rgba(255,255,255,.6);text-decoration:none;transition:color .15s}
+footer a:hover{color:#C8A87A}
+.ft-logo{font-family:'Cormorant Garamond',serif;font-size:30px;color:#fff;font-weight:300;margin-bottom:10px}
+.ft-logo em{font-style:italic;color:#C8A87A}
+.ft-sep{margin:0 10px;opacity:.3}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="index.html">En <em>Route</em></a>
+  <div class="nav-links">
+    <a class="nl" href="story.html">Our Story</a>
+    <a class="nl" href="trips.html">Trips</a>
+    <a class="nl" href="table.html">Where to Eat</a>
+    <a class="nl active" href="wear.html">What to Wear</a>
+  </div>
+  <a class="nav-cta" href="app.html">Open App ↗</a>
+</nav>
+
+<div class="page-hero">
+  <div class="ph-eyebrow">What we wear</div>
+  <h1 class="ph-title">Packed light.<br><em>Dressed well.</em></h1>
+  <p class="ph-sub">Our outfit philosophy: one checked bag, no outfit repeats that feel like repeats. Every suggestion below is something one of us actually wore.</p>
+</div>
+
+<main>
+  <div class="dest-filter">
+    <button class="df active" onclick="filterWear('all',event)">All destinations</button>
+    <button class="df" onclick="filterWear('fp',event)">🇵🇫 French Polynesia</button>
+    <button class="df" onclick="filterWear('mx',event)">🇲🇽 Mexico</button>
+    <button class="df" onclick="filterWear('hr',event)">🇭🇷 Croatia</button>
+    <button class="df" onclick="filterWear('gr',event)">🇬🇷 Greece</button>
+  </div>
+
+  <div class="wear-group" data-country="fp">
+    <div class="wg-hd"><span class="wg-flag">🇵🇫</span><span class="wg-name">French Polynesia</span></div>
+    <div class="wear-grid">
+      <div class="wc"><div class="wc-thumb" style="background:linear-gradient(150deg,#001A19,#007A6A)">🩴</div><div class="wc-body"><div class="wc-occ">Beach · Active</div><div class="wc-name">Lagoon Days</div><div class="wc-tags"><span class="wt">Beach</span><span class="wt">Active</span></div><div class="wc-desc">High-waisted bikini, linen cover-up, reef-safe SPF. Slides that handle both sand and a motu lunch stop.</div></div></div>
+      <div class="wc"><div class="wc-thumb" style="background:linear-gradient(150deg,#001A19,#004D40)">🌙</div><div class="wc-body"><div class="wc-occ">Dinner · Sunset</div><div class="wc-name">Overwater Evening</div><div class="wc-tags"><span class="wt">Dinner</span><span class="wt">Sunset</span></div><div class="wc-desc">Silk slip dress in deep teal. Gold sandals. The bungalow provides the backdrop — you just show up.</div></div></div>
+      <div class="wc"><div class="wc-thumb" style="background:linear-gradient(150deg,#001A19,#00897B)">🌺</div><div class="wc-body"><div class="wc-occ">Day · Resort</div><div class="wc-name">Island Casual</div><div class="wc-tags"><span class="wt">Daytime</span><span class="wt">Resort</span></div><div class="wc-desc">Printed wrap skirt, white tank, woven hat. Moves from breakfast at the overwater deck to a village market.</div></div></div>
+    </div>
+  </div>
+
+  <div class="wear-group" data-country="mx">
+    <div class="wg-hd"><span class="wg-flag">🇲🇽</span><span class="wg-name">Mexico</span></div>
+    <div class="wear-grid">
+      <div class="wc"><div class="wc-thumb" style="background:linear-gradient(150deg,#1A0800,#BF360C)">🌵</div><div class="wc-body"><div class="wc-occ">Day · Bohemian</div><div class="wc-name">Tulum Jungle</div><div class="wc-tags"><span class="wt">Day</span><span class="wt">Bohemian</span></div><div class="wc-desc">White linen wide-legs, embroidered top, huarache sandals. Cenote-proof and Instagram-ready.</div></div></div>
+      <div class="wc"><div class="wc-thumb" style="background:linear-gradient(150deg,#1A0A00,#E65100)">🌊</div><div class="wc-body"><div class="wc-occ">Beach · Active</div><div class="wc-name">Cancun Beach</div><div class="wc-tags"><span class="wt">Beach</span><span class="wt">Pool</span></div><div class="wc-desc">A bold one-piece, shorts over top, espadrilles. Resort chic without trying too hard.</div></div></div>
+      <div class="wc"><div class="wc-thumb" style="background:linear-gradient(150deg,#0A0014,#4A148C)">🌃</div><div class="wc-body"><div class="wc-occ">Evening · Night</div><div class="wc-name">Tulum Night Out</div><div class="wc-tags"><span class="wt">Evening</span><span class="wt">Dancing</span></div><div class="wc-desc">Backless mini in ivory or terracotta. Strappy heels. Minimal jewellery — the setting does the rest.</div></div></div>
+    </div>
+  </div>
+
+  <div class="wear-group" data-country="hr">
+    <div class="wg-hd"><span class="wg-flag">🇭🇷</span><span class="wg-name">Croatia</span></div>
+    <div class="wear-grid">
+      <div class="wc"><div class="wc-thumb" style="background:linear-gradient(150deg,#000D1A,#1565C0)">⛵</div><div class="wc-body"><div class="wc-occ">Boat · Beach</div><div class="wc-name">Island Hop</div><div class="wc-tags"><span class="wt">Boat</span><span class="wt">Beach</span></div><div class="wc-desc">Navy stripe swimsuit, white linen shorts, canvas tote for the ferry. Sun hat you won't regret.</div></div></div>
+      <div class="wc"><div class="wc-thumb" style="background:linear-gradient(150deg,#0D0014,#6A1B9A)">🏛️</div><div class="wc-body"><div class="wc-occ">Sightseeing · Evening</div><div class="wc-name">Old Town Evenings</div><div class="wc-tags"><span class="wt">Walking</span><span class="wt">Dinner</span></div><div class="wc-desc">Linen wide-leg trousers, silk cami, leather sandals. Comfortable enough for cobblestones, elegant enough for dinner.</div></div></div>
+    </div>
+  </div>
+
+  <div class="wear-group" data-country="gr">
+    <div class="wg-hd"><span class="wg-flag">🇬🇷</span><span class="wg-name">Greece</span></div>
+    <div class="wear-grid">
+      <div class="wc"><div class="wc-thumb" style="background:linear-gradient(150deg,#0A0A2E,#1565C0)">🌅</div><div class="wc-body"><div class="wc-occ">Evening · Statement</div><div class="wc-name">Oia Sunset</div><div class="wc-tags"><span class="wt">Evening</span><span class="wt">Statement</span></div><div class="wc-desc">Flowing ivory maxi, gold jewellery, strappy heeled sandals. You will feel like a main character. Lean in.</div></div></div>
+      <div class="wc"><div class="wc-thumb" style="background:linear-gradient(150deg,#1A0A00,#5D3A00)">🏺</div><div class="wc-body"><div class="wc-occ">Sightseeing · Comfortable</div><div class="wc-name">Athens Days</div><div class="wc-tags"><span class="wt">Walking</span><span class="wt">Sightseeing</span></div><div class="wc-desc">Linen co-ord in terracotta, walking sandals, minimal crossbody. Comfortable for the Acropolis, chic enough for lunch after.</div></div></div>
+      <div class="wc"><div class="wc-thumb" style="background:linear-gradient(150deg,#0A1A2E,#0277BD)">🏊</div><div class="wc-body"><div class="wc-occ">Beach · Pool</div><div class="wc-name">Santorini Pool Days</div><div class="wc-tags"><span class="wt">Pool</span><span class="wt">Beach</span></div><div class="wc-desc">A white cut-out swimsuit, oversized linen shirt, and gold slides. The infinity pool background does the rest.</div></div></div>
+    </div>
+  </div>
+
+  <div class="cta-box">
+    <h3>Building your own <em>packing list?</em></h3>
+    <p>Open the app to save outfit ideas for your specific trip — add occasion tags and notes so you never over-pack (or under-dress) again.</p>
+    <a class="cta-btn" href="app.html">👗 Open the App</a>
+  </div>
+</main>
+
+<footer>
+  <div class="ft-logo">En <em>Route</em></div>
+  <div>Real trips. Honest picks. A little AI magic.</div>
+  <div style="margin-top:12px">
+    <a href="story.html">Our Story</a><span class="ft-sep">·</span>
+    <a href="trips.html">Trips</a><span class="ft-sep">·</span>
+    <a href="table.html">Where to Eat</a><span class="ft-sep">·</span>
+    <a href="wear.html">What to Wear</a><span class="ft-sep">·</span>
+    <a href="app.html">Open App</a>
+  </div>
+</footer>
+
+<script>
+function filterWear(key, e) {
+  document.querySelectorAll('.df').forEach(b => b.classList.remove('active'));
+  e.target.classList.add('active');
+  document.querySelectorAll('.wear-group').forEach(el => {
+    el.classList.toggle('hidden', key !== 'all' && el.dataset.country !== key);
+  });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Where to Eat — En Route</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#F2EDE6;--white:#FFFDF9;--ink:#1A1814;--ink-mid:#6B6560;--ink-light:#AAA49E;
+  --border:#E4DDD5;--green:#1E3A2A;--gold:#B8894A;--r:14px;--r-lg:22px;
+  --sh:0 2px 12px rgba(30,20,10,.06);--sh-h:0 12px 44px rgba(30,20,10,.12);
+}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--ink)}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;height:58px;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 32px;background:rgba(30,58,42,.96);backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(184,137,74,.2)}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:400;color:#fff;letter-spacing:-.3px;text-decoration:none}
+.nav-logo em{font-style:italic;color:#C8A87A}
+.nav-links{display:flex;gap:4px}
+.nl{color:rgba(255,255,255,.55);font-family:'DM Sans',sans-serif;font-size:13px;
+  padding:7px 14px;border-radius:100px;transition:all .2s;text-decoration:none}
+.nl:hover,.nl.active{color:#fff;background:rgba(255,255,255,.12)}
+.nav-cta{background:var(--gold);color:#fff;border:none;border-radius:100px;padding:9px 20px;
+  font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;cursor:pointer;text-decoration:none;transition:opacity .15s}
+.nav-cta:hover{opacity:.85}
+@media(max-width:640px){nav{padding:0 16px}.nav-links{display:none}}
+
+.page-hero{padding:120px 24px 64px;background:linear-gradient(160deg,#0D1F14 0%,#1E3A2A 60%,#2A4A35 100%);text-align:center}
+.ph-eyebrow{font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:rgba(200,168,122,.7);margin-bottom:14px}
+.ph-title{font-family:'Cormorant Garamond',serif;font-size:clamp(48px,7vw,80px);font-weight:300;color:#fff;line-height:.9;letter-spacing:-2px}
+.ph-title em{font-style:italic;color:#C8A87A}
+.ph-sub{font-size:15px;color:rgba(255,255,255,.45);margin-top:16px;max-width:500px;margin-left:auto;margin-right:auto;line-height:1.8}
+
+main{max-width:1100px;margin:0 auto;padding:72px 24px 96px}
+
+.dest-filter{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:52px}
+.df{background:var(--white);border:1.5px solid var(--border);border-radius:100px;
+  padding:8px 18px;font-size:13px;cursor:pointer;font-family:'DM Sans',sans-serif;
+  transition:all .15s;color:var(--ink-mid)}
+.df.active,.df:hover{background:var(--green);border-color:var(--green);color:#fff}
+
+.cb{margin-bottom:60px}
+.cb.hidden{display:none}
+.cb-hd{display:flex;align-items:baseline;gap:14px;padding-bottom:14px;
+  border-bottom:2px solid var(--border);margin-bottom:6px}
+.cb-flag{font-size:28px}
+.cb-name{font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:300;letter-spacing:-.5px}
+.cb-intro{font-size:14px;color:var(--ink-mid);line-height:1.75;max-width:640px;margin:12px 0 28px}
+
+.city-grp{margin-bottom:36px}
+.city-lbl{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);
+  margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.city-lbl::after{content:'';flex:1;height:1px;background:var(--border)}
+.food-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.fc{background:var(--white);border:1px solid var(--border);border-radius:var(--r);
+  padding:16px;box-shadow:var(--sh);transition:box-shadow .2s}
+.fc:hover{box-shadow:var(--sh-h)}
+.fc-row{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:5px}
+.fc-name{font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:600;line-height:1.1}
+.fc-stars{font-size:11px;color:var(--gold);flex-shrink:0;margin-top:2px}
+.fc-meta{font-size:11px;color:var(--ink-light);margin-bottom:9px}
+.fc-must{font-size:13px;font-style:italic;color:var(--ink-mid);line-height:1.55;
+  background:#F5EDD9;border-radius:8px;padding:8px 11px;margin-bottom:9px}
+.fc-badges{display:flex;gap:6px;flex-wrap:wrap}
+.fb{font-size:10px;padding:3px 10px;border-radius:100px;background:var(--bg);color:var(--ink-mid);border:1px solid var(--border)}
+.fb-v{background:#E8F3EC;color:#2A6B3A;border-color:#B8DCC4}
+
+footer{background:var(--green);color:rgba(255,255,255,.45);text-align:center;padding:52px 24px;font-size:13px;line-height:2.4}
+footer a{color:rgba(255,255,255,.6);text-decoration:none;transition:color .15s}
+footer a:hover{color:#C8A87A}
+.ft-logo{font-family:'Cormorant Garamond',serif;font-size:30px;color:#fff;font-weight:300;margin-bottom:10px}
+.ft-logo em{font-style:italic;color:#C8A87A}
+.ft-sep{margin:0 10px;opacity:.3}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="index.html">En <em>Route</em></a>
+  <div class="nav-links">
+    <a class="nl" href="story.html">Our Story</a>
+    <a class="nl" href="trips.html">Trips</a>
+    <a class="nl active" href="table.html">Where to Eat</a>
+    <a class="nl" href="wear.html">What to Wear</a>
+  </div>
+  <a class="nav-cta" href="app.html">Open App ↗</a>
+</nav>
+
+<div class="page-hero">
+  <div class="ph-eyebrow">Where we eat</div>
+  <h1 class="ph-title">The places we'd<br><em>go back for.</em></h1>
+  <p class="ph-sub">Every restaurant here has been eaten at personally. One of us is vegetarian — flagged throughout. Reservations noted where they matter.</p>
+</div>
+
+<main>
+  <div class="dest-filter">
+    <button class="df active" onclick="filterFood('all',event)">All destinations</button>
+    <button class="df" onclick="filterFood('fp',event)">🇵🇫 French Polynesia</button>
+    <button class="df" onclick="filterFood('mx',event)">🇲🇽 Mexico</button>
+    <button class="df" onclick="filterFood('hr',event)">🇭🇷 Croatia</button>
+    <button class="df" onclick="filterFood('gr',event)">🇬🇷 Greece</button>
+  </div>
+
+  <div class="cb" data-country="fp">
+    <div class="cb-hd"><span class="cb-flag">🇵🇫</span><span class="cb-name">French Polynesia</span></div>
+    <div class="cb-intro">Dining in Polynesia is unhurried and better than you'd expect. Fresh tuna and poisson cru — raw fish in coconut milk — are the dishes to try within hours of landing.</div>
+    <div class="city-grp">
+      <div class="city-lbl">Moorea</div>
+      <div class="food-grid">
+        <div class="fc"><div class="fc-row"><div class="fc-name">Rudy's</div><div class="fc-stars">★★★★★</div></div><div class="fc-meta">📍 Hauru · Polynesian / Seafood</div><div class="fc-must">Poisson cru and grilled mahi-mahi — order both, no regrets.</div><div class="fc-badges"><span class="fb">Dinner</span><span class="fb fb-v">Veg options</span></div></div>
+        <div class="fc"><div class="fc-row"><div class="fc-name">Snack Mahana</div><div class="fc-stars">★★★★☆</div></div><div class="fc-meta">📍 Cook's Bay · Local / Casual</div><div class="fc-must">The lunch poisson cru with a fresh baguette. Go early — it sells out.</div><div class="fc-badges"><span class="fb">Lunch</span></div></div>
+        <div class="fc"><div class="fc-row"><div class="fc-name">Le Sunset</div><div class="fc-stars">★★★★★</div></div><div class="fc-meta">📍 West Coast · French / Views</div><div class="fc-must">Order anything grilled. The view at 6pm alone is worth the trip.</div><div class="fc-badges"><span class="fb">Dinner</span><span class="fb">Reserve</span></div></div>
+      </div>
+    </div>
+    <div class="city-grp">
+      <div class="city-lbl">Tahiti — Papeete</div>
+      <div class="food-grid">
+        <div class="fc"><div class="fc-row"><div class="fc-name">Place Vaiete Roulottes</div><div class="fc-stars">★★★★★</div></div><div class="fc-meta">📍 Waterfront · Food trucks</div><div class="fc-must">Go after 7pm. Get the crepe and the steak frites. Cash only.</div><div class="fc-badges"><span class="fb">Dinner</span><span class="fb fb-v">Veg options</span><span class="fb">Cash</span></div></div>
+        <div class="fc"><div class="fc-row"><div class="fc-name">Le Lotus</div><div class="fc-stars">★★★★★</div></div><div class="fc-meta">📍 InterContinental · Overwater fine dining</div><div class="fc-must">Splurge dinner. The tasting menu over the lagoon is genuinely special.</div><div class="fc-badges"><span class="fb">Dinner</span><span class="fb">Reserve ahead</span></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cb hidden" data-country="mx">
+    <div class="cb-hd"><span class="cb-flag">🇲🇽</span><span class="cb-name">Mexico</span></div>
+    <div class="cb-intro">Mexico's food scene is wildly underestimated. Beyond the tourist tacos (which are also great) there's serious cooking happening. Tulum has become a destination for food, not just yoga.</div>
+    <div class="city-grp">
+      <div class="city-lbl">Tulum</div>
+      <div class="food-grid">
+        <div class="fc"><div class="fc-row"><div class="fc-name">Hartwood</div><div class="fc-stars">★★★★★</div></div><div class="fc-meta">📍 Tulum Jungle · Wood-fire / Mexican</div><div class="fc-must">Everything cooked over open fire. The grilled fish tacos are transcendent.</div><div class="fc-badges"><span class="fb">Dinner</span><span class="fb">Reserve weeks ahead</span></div></div>
+        <div class="fc"><div class="fc-row"><div class="fc-name">Gitano</div><div class="fc-stars">★★★★☆</div></div><div class="fc-meta">📍 Tulum Town · Mezcal bar</div><div class="fc-must">The mezcal cocktails are the point. Guacamole and quesadillas to absorb.</div><div class="fc-badges"><span class="fb">Evening</span><span class="fb fb-v">Vegetarian-friendly</span></div></div>
+        <div class="fc"><div class="fc-row"><div class="fc-name">El Tabano</div><div class="fc-stars">★★★★★</div></div><div class="fc-meta">📍 Beach Road · Organic / Mexican</div><div class="fc-must">Breakfast here is the move. Huevos rancheros in the jungle.</div><div class="fc-badges"><span class="fb">Breakfast</span><span class="fb fb-v">Veg-forward</span></div></div>
+      </div>
+    </div>
+    <div class="city-grp">
+      <div class="city-lbl">Cancun</div>
+      <div class="food-grid">
+        <div class="fc"><div class="fc-row"><div class="fc-name">La Habichuela</div><div class="fc-stars">★★★★★</div></div><div class="fc-meta">📍 Downtown · Yucatecan fine dining</div><div class="fc-must">The cocobichuela — shrimp and lobster in coconut curry. Order it.</div><div class="fc-badges"><span class="fb">Dinner</span></div></div>
+        <div class="fc"><div class="fc-row"><div class="fc-name">Tacos El Carboncito</div><div class="fc-stars">★★★★★</div></div><div class="fc-meta">📍 Multiple locations · Street tacos</div><div class="fc-must">Al pastor straight off the trompo. Go at 11pm.</div><div class="fc-badges"><span class="fb">Late night</span><span class="fb">Cash only</span></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cb hidden" data-country="hr">
+    <div class="cb-hd"><span class="cb-flag">🇭🇷</span><span class="cb-name">Croatia</span></div>
+    <div class="cb-intro">Croatian food is about freshness and simplicity. Grilled fish, local olive oil, hand-rolled pasta, and wines you've never heard of that are spectacular. Find a konoba away from the tourist drag.</div>
+    <div class="city-grp">
+      <div class="city-lbl">Dubrovnik</div>
+      <div class="food-grid">
+        <div class="fc"><div class="fc-row"><div class="fc-name">Restaurant 360°</div><div class="fc-stars">★★★★★</div></div><div class="fc-meta">📍 City Walls · Fine dining / Seafood</div><div class="fc-must">The tasting menu at sunset with the walls lit behind you. The splurge night.</div><div class="fc-badges"><span class="fb">Dinner</span><span class="fb">Reserve</span></div></div>
+        <div class="fc"><div class="fc-row"><div class="fc-name">Konoba Dubrava</div><div class="fc-stars">★★★★★</div></div><div class="fc-meta">📍 Old Town · Traditional Croatian</div><div class="fc-must">Black risotto with squid ink. The truffle pasta if not doing seafood.</div><div class="fc-badges"><span class="fb">Dinner</span><span class="fb fb-v">Veg pasta available</span></div></div>
+      </div>
+    </div>
+    <div class="city-grp">
+      <div class="city-lbl">Split</div>
+      <div class="food-grid">
+        <div class="fc"><div class="fc-row"><div class="fc-name">Fife</div><div class="fc-stars">★★★★☆</div></div><div class="fc-meta">📍 Trumbićeva · Local institution</div><div class="fc-must">The fish is whatever came in that morning. Just say yes to what they recommend.</div><div class="fc-badges"><span class="fb">Lunch</span></div></div>
+        <div class="fc"><div class="fc-row"><div class="fc-name">Zinfandel Food & Wine</div><div class="fc-stars">★★★★★</div></div><div class="fc-meta">📍 Diocletian's Palace · Wine bar</div><div class="fc-must">Croatian natural wines. The cheese board pairs dangerously well.</div><div class="fc-badges"><span class="fb">Evening</span><span class="fb fb-v">Cheese plates</span></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cb hidden" data-country="gr">
+    <div class="cb-hd"><span class="cb-flag">🇬🇷</span><span class="cb-name">Greece</span></div>
+    <div class="cb-intro">Greek food divides into two worlds: tourist-trap taverna with soggy moussaka, and the real thing — which is exceptional. Fava, grilled octopus, dakos, and local wine. Simple, seasonal, perfect.</div>
+    <div class="city-grp">
+      <div class="city-lbl">Santorini</div>
+      <div class="food-grid">
+        <div class="fc"><div class="fc-row"><div class="fc-name">Selene</div><div class="fc-stars">★★★★★</div></div><div class="fc-meta">📍 Pyrgos · Fine dining / Santorinian</div><div class="fc-must">Fava with capers from the island. The tasting menu is the right call.</div><div class="fc-badges"><span class="fb">Dinner</span><span class="fb fb-v">Outstanding veg options</span><span class="fb">Reserve</span></div></div>
+        <div class="fc"><div class="fc-row"><div class="fc-name">Metaxy Mas</div><div class="fc-stars">★★★★★</div></div><div class="fc-meta">📍 Exo Gonia · Taverna / Local</div><div class="fc-must">Best taverna on the island. Grilled aubergine and the tomato fritters.</div><div class="fc-badges"><span class="fb">Lunch</span><span class="fb fb-v">Veg-friendly</span></div></div>
+      </div>
+    </div>
+    <div class="city-grp">
+      <div class="city-lbl">Athens</div>
+      <div class="food-grid">
+        <div class="fc"><div class="fc-row"><div class="fc-name">Avocado</div><div class="fc-stars">★★★★☆</div></div><div class="fc-meta">📍 Monastiraki · Vegetarian / Vegan</div><div class="fc-must">100% plant-based. Best veggie bowl in Athens. Go for lunch.</div><div class="fc-badges"><span class="fb">Lunch</span><span class="fb fb-v">Fully vegetarian</span></div></div>
+        <div class="fc"><div class="fc-row"><div class="fc-name">Diporto Agoras</div><div class="fc-stars">★★★★★</div></div><div class="fc-meta">📍 Central Market · Old Athens taverna</div><div class="fc-must">A basement with no menu. They tell you what there is. Order everything.</div><div class="fc-badges"><span class="fb">Lunch</span><span class="fb">Cash only</span><span class="fb">Legendary</span></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="ft-logo">En <em>Route</em></div>
+  <div>Real trips. Honest picks. A little AI magic.</div>
+  <div style="margin-top:12px">
+    <a href="story.html">Our Story</a><span class="ft-sep">·</span>
+    <a href="trips.html">Trips</a><span class="ft-sep">·</span>
+    <a href="table.html">Where to Eat</a><span class="ft-sep">·</span>
+    <a href="wear.html">What to Wear</a><span class="ft-sep">·</span>
+    <a href="app.html">Open App</a>
+  </div>
+</footer>
+
+<script>
+function filterFood(key, e) {
+  document.querySelectorAll('.df').forEach(b => b.classList.remove('active'));
+  e.target.classList.add('active');
+  document.querySelectorAll('.cb').forEach(el => {
+    el.classList.toggle('hidden', key !== 'all' && el.dataset.country !== key);
+  });
+}
+</script>
+</body>
+</html>
