@@ -329,6 +329,53 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--ink)}
   margin-bottom:14px;text-align:left;font-family:monospace;line-height:1.6}
 .share-btns{display:flex;gap:10px}
 
+/* ── SAVED DEST CARD ── */
+.sc{background:var(--white);border-radius:var(--r);border:1px solid var(--border);
+  overflow:hidden;position:relative;text-decoration:none;display:block;transition:transform .18s,box-shadow .18s}
+.sc:hover{transform:translateY(-3px);box-shadow:var(--sh-h)}
+.sc-band{height:80px;display:flex;align-items:flex-end;padding:10px 12px;position:relative;overflow:hidden}
+.sc-flag{position:absolute;top:5px;right:8px;font-size:34px;opacity:.2;line-height:1}
+.sc-name{font-family:'Cormorant Garamond',serif;font-size:15px;font-weight:600;
+  color:#fff;line-height:1.1;position:relative;z-index:1}
+.sc-rm{position:absolute;top:6px;left:6px;z-index:2;background:rgba(0,0,0,.3);
+  border:none;border-radius:50%;width:22px;height:22px;cursor:pointer;
+  font-size:10px;color:#fff;display:flex;align-items:center;justify-content:center}
+.sc-rm:hover{background:rgba(220,50,50,.6)}
+
+/* ── PLAN CARD ── */
+.pc{background:var(--white);border-radius:var(--r);border:1px solid var(--border);
+  padding:14px;margin-bottom:10px;position:relative}
+.pc-dest{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-light);margin-bottom:4px}
+.pc-title{font-family:'Cormorant Garamond',serif;font-size:17px;font-weight:600;padding-right:28px;margin-bottom:6px}
+.pc-preview{font-size:12px;color:var(--ink-mid);line-height:1.5;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pc-footer{display:flex;align-items:center;justify-content:space-between;margin-top:10px}
+.pc-date{font-size:11px;color:var(--ink-light)}
+.pc-view{font-size:12px;font-weight:500;color:var(--ink);background:none;border:none;cursor:pointer;
+  font-family:'DM Sans',sans-serif;padding:0}
+.pc-del{position:absolute;top:10px;right:10px;background:none;border:none;
+  cursor:pointer;font-size:13px;color:var(--ink-light);padding:4px;border-radius:6px;transition:all .15s}
+.pc-del:hover{background:#FFEBEE;color:#E53935}
+
+/* ── PLAN MODAL ── */
+#plan-mod{position:fixed;inset:0;z-index:400;display:none;align-items:flex-start;
+  justify-content:center;background:rgba(0,0,0,.55);padding:20px;overflow-y:auto}
+#plan-mod.open{display:flex}
+.plan-card{background:var(--white);border-radius:var(--r-lg);padding:24px;
+  max-width:600px;width:100%;margin:auto;position:relative}
+.plan-card-close{position:absolute;top:16px;right:16px;background:var(--bg);border:none;
+  border-radius:50%;width:30px;height:30px;cursor:pointer;font-size:14px;
+  display:flex;align-items:center;justify-content:center;color:var(--ink-mid)}
+.plan-card h3{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:600;
+  margin-bottom:16px;padding-right:36px}
+.plan-card-body{font-size:13px;color:var(--ink-mid);line-height:1.85}
+.plan-card-body strong{color:var(--ink)}
+.plan-card-body p{margin-bottom:8px}
+.plan-card-body ul{margin:4px 0 8px 16px}
+.plan-card-body li{margin-bottom:3px}
+.plan-card-body h3{font-size:17px;margin:12px 0 5px;color:var(--ink)}
+.plan-card-body a{color:#C94040}
+
 /* ── UTILS ── */
 .hidden{display:none!important}
 .load{text-align:center;padding:40px;color:var(--ink-light);font-size:14px}
@@ -389,7 +436,25 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--ink)}
           <button class="qp" onclick="goToChat('Recommend restaurants')">🍽️ Find food</button>
         </div>
       </div>
-      <div class="sec-row">
+
+      <!-- SAVED DESTINATIONS -->
+      <div id="saved-sec" class="hidden">
+        <div class="sec-row" style="margin-top:24px">
+          <span class="sec-lbl">Saved Destinations</span>
+          <a href="trips.html" style="font-size:12px;color:var(--ink-mid);text-decoration:none">Browse all →</a>
+        </div>
+        <div id="saved-grid" class="trips-grid"></div>
+      </div>
+
+      <!-- SAVED PLANS -->
+      <div id="plans-sec" class="hidden" style="margin-top:24px">
+        <div class="sec-row">
+          <span class="sec-lbl">My Custom Plans</span>
+        </div>
+        <div id="plans-list"></div>
+      </div>
+
+      <div class="sec-row" style="margin-top:24px">
         <span class="sec-lbl">My Trips</span>
         <button class="btn-new" onclick="openSheet('trip')">+ New Trip</button>
       </div>
@@ -573,6 +638,9 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--ink)}
   </div>
 </div>
 
+<!-- PLAN VIEWER -->
+<div id="plan-mod"></div>
+
 <!-- SIGN OUT -->
 <div id="so-mod" style="position:fixed;inset:0;z-index:400;display:none;align-items:center;
   justify-content:center;background:rgba(0,0,0,.5);padding:24px">
@@ -731,6 +799,82 @@ function loadTrips(){
       renderOutfits(trips[currentTripId].outfits||{});
     }
     refreshChatSel();
+  });
+  loadSaved();
+  loadPlans();
+}
+
+function loadSaved(){
+  db.ref('userSaved/'+uid).on('value', snap=>{
+    const data = snap.val()||{};
+    const list = Object.entries(data);
+    const sec  = document.getElementById('saved-sec');
+    const grid = document.getElementById('saved-grid');
+    if(!list.length){ sec.classList.add('hidden'); return; }
+    sec.classList.remove('hidden');
+    grid.innerHTML = list.map(([slug, d])=>`
+      <a class="sc au" href="${d.href||slug+'.html'}" target="_blank">
+        <div class="sc-band" style="background:${d.gradient||'#1E3A2A'}">
+          <span class="sc-flag">${d.emoji||'✈️'}</span>
+          <button class="sc-rm" onclick="event.preventDefault();event.stopPropagation();unsaveDest('${slug}')" title="Remove">✕</button>
+          <div class="sc-name">${d.name||slug}</div>
+        </div>
+      </a>`).join('');
+  });
+}
+
+function unsaveDest(slug){
+  db.ref('userSaved/'+uid+'/'+slug).remove();
+}
+
+function loadPlans(){
+  db.ref('userPlans/'+uid).on('value', snap=>{
+    const data = snap.val()||{};
+    const list = Object.entries(data).sort((a,b)=> new Date(b[1].createdAt)-new Date(a[1].createdAt));
+    const sec  = document.getElementById('plans-sec');
+    const lst  = document.getElementById('plans-list');
+    if(!list.length){ sec.classList.add('hidden'); return; }
+    sec.classList.remove('hidden');
+    lst.innerHTML = list.map(([id,p])=>{
+      const preview = p.content ? p.content.replace(/<[^>]+>/g,'').slice(0,120)+'…' : '';
+      const date    = p.createdAt ? new Date(p.createdAt).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}) : '';
+      const params  = p.params ? `${p.params.group||''} · ${p.params.pace||''} · ${p.params.dietary||''}` : '';
+      return `
+        <div class="pc au">
+          <button class="pc-del" onclick="deletePlan('${id}')">🗑️</button>
+          <div class="pc-dest">${p.destination||'Trip'} Plan</div>
+          <div class="pc-title">${params}</div>
+          <div class="pc-preview">${preview}</div>
+          <div class="pc-footer">
+            <span class="pc-date">${date}</span>
+            <button class="pc-view" onclick="viewPlan('${id}')">View plan →</button>
+          </div>
+        </div>`;
+    }).join('');
+  });
+}
+
+function deletePlan(id){
+  if(!confirm('Delete this plan?')) return;
+  db.ref('userPlans/'+uid+'/'+id).remove();
+}
+
+let plansCache = {};
+db && (()=>{})(); // placeholder until uid set
+
+function viewPlan(id){
+  db.ref('userPlans/'+uid+'/'+id).once('value', snap=>{
+    const p = snap.val();
+    if(!p) return;
+    const params = p.params ? `${p.params.group||''} · ${p.params.pace||''} · ${p.params.dietary||''} · ${p.params.dates||''}` : '';
+    document.getElementById('plan-mod').classList.add('open');
+    document.getElementById('plan-mod').innerHTML = `
+      <div class="plan-card">
+        <button class="plan-card-close" onclick="document.getElementById('plan-mod').classList.remove('open')">✕</button>
+        <h3>My ${p.destination||'Trip'} Plan</h3>
+        <div style="font-size:11px;color:var(--ink-light);margin-bottom:14px">${params}</div>
+        <div class="plan-card-body">${p.content||''}</div>
+      </div>`;
   });
 }
 

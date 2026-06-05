@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Japan — En Route</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-database-compat.js"></script>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
@@ -122,6 +125,83 @@ main{max-width:900px;margin:0 auto;padding:56px 24px 96px}
 .tips-list li{font-size:13px;color:rgba(255,255,255,.65);display:flex;gap:10px;line-height:1.6}
 .tips-list li span:first-child{flex-shrink:0}
 
+/* ── HERO ACTIONS ── */
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.hero-save-btn{display:inline-flex;align-items:center;gap:6px;
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);
+  border-radius:100px;padding:9px 18px;font-size:13px;color:#fff;cursor:pointer;
+  font-family:'DM Sans',sans-serif;transition:all .2s}
+.hero-save-btn:hover{background:rgba(255,255,255,.2)}
+.hero-save-btn.saved{background:rgba(201,64,64,.45);border-color:rgba(255,100,100,.4)}
+.hero-customize-btn{display:inline-flex;align-items:center;gap:6px;
+  background:var(--jp);border:none;
+  border-radius:100px;padding:9px 18px;font-size:13px;color:#fff;cursor:pointer;
+  font-family:'DM Sans',sans-serif;font-weight:500;transition:all .2s;
+  box-shadow:0 4px 18px rgba(201,64,64,.45)}
+.hero-customize-btn:hover{opacity:.88;transform:translateY(-1px)}
+
+/* ── CUSTOMIZE PANEL ── */
+#cp-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:200;
+  display:none;opacity:0;transition:opacity .25s}
+#cp-overlay.open{display:block;opacity:1}
+#cp-panel{position:fixed;top:0;right:0;bottom:0;width:min(540px,100vw);
+  background:var(--white);z-index:300;overflow-y:auto;
+  transform:translateX(100%);transition:transform .35s cubic-bezier(.34,1.1,.64,1);
+  box-shadow:-20px 0 60px rgba(0,0,0,.15)}
+#cp-panel.open{transform:translateX(0)}
+.cp-hdr{padding:22px 24px 16px;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+  position:sticky;top:0;background:var(--white);z-index:1}
+.cp-ttl{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:300;letter-spacing:-.5px}
+.cp-ttl em{font-style:italic;color:var(--jp)}
+.cp-close{background:none;border:none;font-size:22px;cursor:pointer;
+  color:var(--ink-light);padding:6px;border-radius:50%;transition:all .15s;line-height:1}
+.cp-close:hover{background:var(--bg);color:var(--ink)}
+.cp-form{padding:20px 24px;display:flex;flex-direction:column;gap:16px}
+.cf{display:flex;flex-direction:column;gap:5px}
+.cfl{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-light)}
+.cfi{border:1px solid var(--border);border-radius:10px;padding:10px 12px;
+  font-size:14px;font-family:'DM Sans',sans-serif;color:var(--ink);
+  background:var(--white);outline:none;transition:border-color .15s;width:100%}
+.cfi:focus{border-color:var(--jp)}
+.cf-pills{display:flex;gap:8px;flex-wrap:wrap}
+.cp-pill{border:1px solid var(--border);border-radius:100px;padding:6px 13px;
+  font-size:12px;cursor:pointer;background:var(--white);color:var(--ink-mid);
+  transition:all .2s;font-family:'DM Sans',sans-serif}
+.cp-pill:hover{border-color:var(--jp);color:var(--jp)}
+.cp-pill.sel{background:var(--jp);border-color:var(--jp);color:#fff}
+.cp-gen-btn{background:linear-gradient(135deg,#8B0015,#C94040);color:#fff;border:none;
+  border-radius:var(--r);padding:14px;font-size:14px;font-weight:500;cursor:pointer;
+  font-family:'DM Sans',sans-serif;transition:opacity .15s;width:100%;
+  display:flex;align-items:center;justify-content:center;gap:8px}
+.cp-gen-btn:hover{opacity:.88}
+.cp-gen-btn:disabled{opacity:.5;cursor:not-allowed}
+.cp-result{display:none;flex-direction:column;gap:12px;
+  padding:20px 24px;border-top:1px solid var(--border)}
+.cp-result.show{display:flex}
+.cp-res-body{font-size:13px;color:var(--ink-mid);line-height:1.85;
+  background:var(--bg);border-radius:var(--r);padding:16px}
+.cp-res-body h3{font-family:'Cormorant Garamond',serif;font-size:19px;color:var(--ink);
+  margin:10px 0 5px;font-weight:600}
+.cp-res-body p{margin-bottom:8px}
+.cp-res-body strong{color:var(--ink);font-weight:500}
+.cp-res-body ul{margin:4px 0 8px 16px}
+.cp-res-body li{margin-bottom:3px}
+.cp-res-body a{color:var(--jp)}
+.cp-save-btn{width:100%;padding:12px;background:var(--green);color:#fff;border:none;
+  border-radius:var(--r);font-size:13px;font-weight:500;cursor:pointer;
+  font-family:'DM Sans',sans-serif;transition:opacity .15s;
+  display:flex;align-items:center;justify-content:center;gap:6px}
+.cp-save-btn:hover{opacity:.85}
+.cp-save-btn:disabled{opacity:.5;cursor:not-allowed}
+.cp-typing{display:flex;gap:5px;align-items:center;padding:14px;
+  background:var(--bg);border-radius:var(--r)}
+.ctd{width:7px;height:7px;border-radius:50%;background:var(--ink-light);
+  animation:tdot 1.2s infinite}
+.ctd:nth-child(2){animation-delay:.2s}
+.ctd:nth-child(3){animation-delay:.4s}
+@keyframes tdot{0%,80%,100%{transform:scale(1);opacity:.5}40%{transform:scale(1.2);opacity:1}}
+
 /* ── FOOTER ── */
 footer{background:var(--green);color:rgba(255,255,255,.45);text-align:center;padding:52px 24px;font-size:13px;line-height:2.4}
 footer a{color:rgba(255,255,255,.6);text-decoration:none;transition:color .15s}
@@ -158,6 +238,10 @@ footer a:hover{color:#C8A87A}
     <span class="ht">🍜 Ramen</span>
     <span class="ht">🛍️ Shopping</span>
     <span class="ht">🚄 Shinkansen</span>
+  </div>
+  <div class="hero-actions">
+    <button class="hero-save-btn" id="hero-save-btn" onclick="toggleHeroSave()"><span id="save-icon">♡</span> <span id="save-text">Save Trip</span></button>
+    <button class="hero-customize-btn" onclick="openCustomizer()">✨ Customize for Me</button>
   </div>
 </div>
 
@@ -614,7 +698,71 @@ footer a:hover{color:#C8A87A}
   </div>
 </footer>
 
+<!-- CUSTOMIZE PANEL -->
+<div id="cp-overlay" onclick="closeCustomizer()"></div>
+<div id="cp-panel">
+  <div class="cp-hdr">
+    <div class="cp-ttl">Customize <em>Japan</em></div>
+    <button class="cp-close" onclick="closeCustomizer()">✕</button>
+  </div>
+  <div class="cp-form" id="cp-form">
+    <div class="cf">
+      <div class="cfl">When are you going?</div>
+      <input class="cfi" id="cp-dates" placeholder="e.g. March 15–25, 2026" type="text">
+    </div>
+    <div class="cf">
+      <div class="cfl">Who's travelling?</div>
+      <div class="cf-pills" id="cp-group">
+        <button class="cp-pill sel" onclick="pickPill(this,'cp-group')">Solo</button>
+        <button class="cp-pill" onclick="pickPill(this,'cp-group')">Couple</button>
+        <button class="cp-pill" onclick="pickPill(this,'cp-group')">Small group</button>
+        <button class="cp-pill" onclick="pickPill(this,'cp-group')">Family</button>
+      </div>
+    </div>
+    <div class="cf">
+      <div class="cfl">Dietary needs</div>
+      <div class="cf-pills" id="cp-diet">
+        <button class="cp-pill sel" onclick="pickPill(this,'cp-diet')">No restrictions</button>
+        <button class="cp-pill" onclick="pickPill(this,'cp-diet')">Vegetarian</button>
+        <button class="cp-pill" onclick="pickPill(this,'cp-diet')">Vegan</button>
+        <button class="cp-pill" onclick="pickPill(this,'cp-diet')">Halal</button>
+      </div>
+    </div>
+    <div class="cf">
+      <div class="cfl">Travel pace</div>
+      <div class="cf-pills" id="cp-pace">
+        <button class="cp-pill" onclick="pickPill(this,'cp-pace')">Relaxed</button>
+        <button class="cp-pill sel" onclick="pickPill(this,'cp-pace')">Balanced</button>
+        <button class="cp-pill" onclick="pickPill(this,'cp-pace')">Packed</button>
+      </div>
+    </div>
+    <div class="cf">
+      <div class="cfl">Your interests (pick all that apply)</div>
+      <div class="cf-pills" id="cp-interests">
+        <button class="cp-pill" onclick="toggleMulti(this)">⛩️ Temples</button>
+        <button class="cp-pill" onclick="toggleMulti(this)">🍜 Ramen & food</button>
+        <button class="cp-pill" onclick="toggleMulti(this)">🛍️ Shopping</button>
+        <button class="cp-pill" onclick="toggleMulti(this)">🌸 Nature</button>
+        <button class="cp-pill" onclick="toggleMulti(this)">🎨 Art & culture</button>
+        <button class="cp-pill" onclick="toggleMulti(this)">🌙 Nightlife</button>
+        <button class="cp-pill" onclick="toggleMulti(this)">🦌 Unique experiences</button>
+      </div>
+    </div>
+    <div class="cf">
+      <div class="cfl">Anything else? (optional)</div>
+      <textarea class="cfi" id="cp-notes" rows="2" placeholder="e.g. We have 8 days, need somewhere to leave luggage in Kyoto…"></textarea>
+    </div>
+    <button class="cp-gen-btn" id="cp-gen-btn" onclick="generatePlan()">✨ Generate My Japan Plan</button>
+  </div>
+  <div class="cp-result" id="cp-result">
+    <div class="cp-res-body" id="cp-res-body"></div>
+    <button class="cp-save-btn" id="cp-save-btn" onclick="savePlan()">⭐ Save This Plan to My Trips</button>
+    <button class="cp-gen-btn" onclick="resetCustomizer()" style="background:var(--border);color:var(--ink);box-shadow:none">← Adjust Preferences</button>
+  </div>
+</div>
+
 <script>
+/* ─── Itinerary JS ─── */
 function toggleDay(hd) {
   hd.closest('.day').classList.toggle('open');
 }
@@ -622,7 +770,6 @@ function setActive(el) {
   document.querySelectorAll('.cn').forEach(n => n.classList.remove('active'));
   el.classList.add('active');
 }
-// Highlight city in nav on scroll
 const sections = document.querySelectorAll('.city-sec');
 const navLinks = document.querySelectorAll('.cn');
 window.addEventListener('scroll', () => {
@@ -634,6 +781,208 @@ window.addEventListener('scroll', () => {
     nl.classList.toggle('active', nl.getAttribute('href') === '#' + current);
   });
 });
+
+/* ─── Firebase ─── */
+firebase.initializeApp({
+  apiKey:"AIzaSyAYMZtdDSCKUxwQKMw6WUhTSKA_kQ6oP8k",
+  authDomain:"travel-a259c.firebaseapp.com",
+  databaseURL:"https://travel-a259c-default-rtdb.firebaseio.com",
+  projectId:"travel-a259c",
+  storageBucket:"travel-a259c.firebasestorage.app",
+  messagingSenderId:"406224865448",
+  appId:"1:406224865448:web:70704fc98cdb97b8a85a9d"
+});
+const auth = firebase.auth();
+const db   = firebase.database();
+let uid = null, japanSaved = false, lastPlan = null;
+
+auth.onAuthStateChanged(user => {
+  uid = user ? user.uid : null;
+  if (uid) {
+    db.ref('userSaved/' + uid + '/japan').once('value', snap => {
+      japanSaved = !!snap.val();
+      updateSaveBtn();
+    });
+  }
+});
+
+function updateSaveBtn() {
+  const btn = document.getElementById('hero-save-btn');
+  document.getElementById('save-icon').textContent = japanSaved ? '♥' : '♡';
+  document.getElementById('save-text').textContent = japanSaved ? 'Saved' : 'Save Trip';
+  btn.classList.toggle('saved', japanSaved);
+}
+
+function toggleHeroSave() {
+  if (!uid) { window.location.href = 'app.html'; return; }
+  const ref = db.ref('userSaved/' + uid + '/japan');
+  if (japanSaved) {
+    ref.remove().then(() => { japanSaved = false; updateSaveBtn(); });
+  } else {
+    ref.set({
+      name:'Japan', emoji:'🇯🇵',
+      gradient:'linear-gradient(150deg,#1A0000 0%,#6B0015 50%,#BC002D 100%)',
+      href:'japan.html', savedAt: new Date().toISOString()
+    }).then(() => { japanSaved = true; updateSaveBtn(); });
+  }
+}
+
+/* ─── Customize Panel ─── */
+function openCustomizer() {
+  document.getElementById('cp-overlay').classList.add('open');
+  document.getElementById('cp-panel').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeCustomizer() {
+  document.getElementById('cp-overlay').classList.remove('open');
+  document.getElementById('cp-panel').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function pickPill(btn, groupId) {
+  document.querySelectorAll('#' + groupId + ' .cp-pill').forEach(p => p.classList.remove('sel'));
+  btn.classList.add('sel');
+}
+function toggleMulti(btn) { btn.classList.toggle('sel'); }
+function getPillVal(groupId) {
+  return document.querySelector('#' + groupId + ' .cp-pill.sel')?.textContent.trim() || '';
+}
+function getMultiVals(groupId) {
+  return [...document.querySelectorAll('#' + groupId + ' .cp-pill.sel')].map(p => p.textContent.trim());
+}
+
+async function generatePlan() {
+  const params = {
+    dates:     document.getElementById('cp-dates').value.trim() || 'flexible dates',
+    group:     getPillVal('cp-group'),
+    dietary:   getPillVal('cp-diet'),
+    pace:      getPillVal('cp-pace'),
+    interests: getMultiVals('cp-interests'),
+    notes:     document.getElementById('cp-notes').value.trim()
+  };
+
+  const btn = document.getElementById('cp-gen-btn');
+  btn.disabled = true;
+  btn.textContent = '✨ Generating…';
+
+  const apiUrl = localStorage.getItem('travel_api_url') || '';
+  let html = '';
+
+  if (apiUrl) {
+    const resBody = document.getElementById('cp-res-body');
+    resBody.innerHTML = '<div class="cp-typing"><span class="ctd"></span><span class="ctd"></span><span class="ctd"></span></div>';
+    document.getElementById('cp-result').classList.add('show');
+    document.getElementById('cp-form').style.display = 'none';
+    try {
+      const prompt = buildPrompt(params);
+      const r = await fetch(apiUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          system: 'You are a chic, insightful travel planner for En Route. Given user preferences, customize a 10-day Japan itinerary (Tokyo → Kyoto → Nara → Osaka → Tokyo). Return a helpful, warm, specific personalized plan. Use HTML with <p>, <strong>, <ul>, <li> tags. No markdown code fences.',
+          messages: [{ role: 'user', content: prompt }]
+        })
+      });
+      const data = await r.json();
+      html = data.reply || data.text || smartFallback(params);
+    } catch(e) {
+      html = smartFallback(params);
+    }
+  } else {
+    html = smartFallback(params);
+  }
+
+  lastPlan = { params, content: html, destination: 'Japan', createdAt: new Date().toISOString() };
+  showResult(html);
+  btn.disabled = false;
+  btn.textContent = '✨ Generate My Japan Plan';
+}
+
+function buildPrompt(p) {
+  return `Please customize the En Route Japan trip for:
+- Dates: ${p.dates}
+- Group: ${p.group}
+- Dietary: ${p.dietary}
+- Pace: ${p.pace}
+- Interests: ${p.interests.join(', ') || 'general sightseeing'}
+- Notes: ${p.notes || 'none'}
+
+Original itinerary: 10 days, Tokyo (Days 1-4, arrival, Meiji Shrine, Shibuya, Asakusa, Ginza shopping), Shinkansen to Kyoto (Day 4 evening), Kyoto (Days 4-7, Kinkaku-ji, Arashiyama, Gion, Fushimi Inari, Nishiki Market, Kiyomizu-dera), Nara day trip + Osaka evening (Day 6), then back to Tokyo (Day 8-10, more ramen, Shibuya, Ginza). Key vegan spots: Jikasei Mensho (spicy vegan miso, Shinjuku★★★★★), T's TanTan Ramen (Tokyo Station, 100% vegan), Engine Ramen (Kyoto, vegan broth), VOG Kyoto (all-veg Indian), Iskya Maska (all-vegan, Shinjuku). Key shopping: Ginza (Uniqlo 10F, Mitsukoshi, Onitsuka Tiger), Shibuya, Harajuku, Donki.
+
+Write a personalized plan in 3-5 focused paragraphs with HTML formatting. Include specific restaurant recommendations tailored to their dietary needs, activity suggestions matched to their interests, and pace adjustments. Be warm and specific.`;
+}
+
+function smartFallback(p) {
+  const isVegan = p.dietary === 'Vegan';
+  const isVeg   = p.dietary === 'Vegetarian' || isVegan;
+  const relax   = p.pace === 'Relaxed';
+  const packed  = p.pace === 'Packed';
+  const shops   = p.interests.some(i => i.includes('Shopping'));
+  const temples = p.interests.some(i => i.includes('Temple'));
+  const food    = p.interests.some(i => i.includes('Ramen'));
+  const solo    = p.group === 'Solo';
+
+  let html = `<h3>Your Japan Plan — ${p.group}, ${p.pace} pace</h3>`;
+  html += `<p>Based on your preferences, here's how we'd personalize this 10-day itinerary for ${p.dates || 'your trip'}.</p>`;
+
+  if (isVeg) {
+    html += `<p>🌱 <strong>${p.dietary} eating in Japan:</strong> You're in excellent hands. Our non-negotiables for you: <strong>Jikasei Mensho</strong> (Shinjuku — spicy vegan miso ramen, go twice), <strong>T's TanTan Ramen</strong> (Tokyo Station — 100% vegan, perfect before the Shinkansen), <strong>Iskya Maska</strong> (all-vegan, same building as Jikasei), <strong>Engine Ramen</strong> (Kyoto — vegan broth, beautiful bowl), and <strong>VOG Kyoto</strong> (all-vegetarian Indian, the naan is genuinely incredible). Japan's convenience stores also have excellent plant-based onigiri and snacks.</p>`;
+  }
+
+  if (relax) {
+    html += `<p>🧘 <strong>For a relaxed pace:</strong> We'd suggest combining the Nara day trip with a gentle Osaka evening (Day 6) and keeping Day 9 fully unscheduled — Tokyo rewards slow wandering. Skip the TeamLab queues. The best version of this trip is the one where you linger over a bowl of ramen rather than rushing between attractions.</p>`;
+  } else if (packed) {
+    html += `<p>⚡ <strong>For a packed schedule:</strong> Start every day by 7am — Fushimi Inari and Meiji Shrine with zero crowds at dawn are transcendent. Add Harajuku (Takeshita Street), Akihabara, and TeamLab Borderless to the core plan. The Shinkansen to Kyoto is fast (2h15m) — consider an evening trip to Osaka for Dotonbori street food even on Kyoto days.</p>`;
+  }
+
+  if (shops) {
+    html += `<p>🛍️ <strong>Shopping priority:</strong> Block out a full Day 3 for Ginza — Uniqlo's 10-floor flagship, Mitsukoshi basement (Japanese cosmetics at Japanese prices), and Onitsuka Tiger for custom sneakers (allow extra time). Shibuya 109 for Japanese streetwear. For souvenirs and beauty hauls: Donki (Don Quijote) in Shinjuku and Shibuya, open 24hrs. The 100-yen shops near Asakusa are also worth a look.</p>`;
+  }
+
+  if (temples) {
+    html += `<p>⛩️ <strong>For temple lovers:</strong> The secret is timing — <strong>Fushimi Inari at 6am</strong> (Day 7) is one of the most otherworldly experiences available to a traveller. Meiji Jingu in the morning mist (Day 2) is equally serene. In Kyoto, add Nishi Honganji for a less-visited but architecturally stunning temple. In Nara, go beyond the deer park to Kasuga Taisha's lantern-lit pathways.</p>`;
+  }
+
+  if (food) {
+    html += `<p>🍜 <strong>Ramen itinerary within the itinerary:</strong> Jikasei Mensho (Shinjuku, Day 2 lunch — and again Day 8), T's TanTan before the Shinkansen (Day 4), Uzu or Uno Ramen in Gion (Day 4 evening — reserve ahead, queues are real), Engine Ramen in Kyoto (Day 7). Savoy Pizza (Day 9) is a Tokyo institution — the thin-crust margherita is a top-10 pizza experience, full stop.</p>`;
+  }
+
+  if (solo) {
+    html += `<p>🎒 <strong>For solo travel:</strong> Japan is the finest solo destination on earth — counter seating is the norm, single-person experiences are designed into everything. A solo night in a Kyoto ryokan with kaiseki dinner is worth booking. The Japanese rail system is foolproof even without Japanese; get a Suica card at the airport and never think about it again.</p>`;
+  }
+
+  if (p.notes) {
+    html += `<p>📝 <strong>Your note:</strong> ${p.notes} — noted. Adjust the itinerary accordingly and feel free to ask in the <a href="app.html">AI Planner</a> for more specifics.</p>`;
+  }
+
+  html += `<p><em>Want a fully AI-powered custom itinerary? <a href="app.html">Open the En Route app</a>, enable AI in Settings, and use the AI Planner for anything else you need.</em></p>`;
+  return html;
+}
+
+function showResult(html) {
+  document.getElementById('cp-form').style.display = 'none';
+  const result = document.getElementById('cp-result');
+  result.classList.add('show');
+  document.getElementById('cp-res-body').innerHTML = html;
+  if (!uid) {
+    document.getElementById('cp-save-btn').textContent = '⭐ Sign in to Save This Plan';
+    document.getElementById('cp-save-btn').onclick = () => window.location.href = 'app.html';
+  }
+}
+
+function resetCustomizer() {
+  document.getElementById('cp-form').style.display = '';
+  document.getElementById('cp-result').classList.remove('show');
+}
+
+function savePlan() {
+  if (!uid) { window.location.href = 'app.html'; return; }
+  if (!lastPlan) return;
+  const btn = document.getElementById('cp-save-btn');
+  db.ref('userPlans/' + uid).push(lastPlan).then(() => {
+    btn.textContent = '✓ Saved to My Trips!';
+    btn.disabled = true;
+  });
+}
 </script>
 </body>
 </html>

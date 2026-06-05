@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Trips — En Route</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-database-compat.js"></script>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
@@ -56,7 +59,18 @@ main{max-width:1100px;margin:0 auto;padding:72px 24px 96px}
 .dc-tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
 .dtag{font-size:10px;padding:3px 10px;border-radius:100px;background:var(--bg);
   color:var(--ink-mid);border:1px solid var(--border)}
+.dc-footer{display:flex;align-items:center;justify-content:space-between;margin-top:2px}
 .dc-cta{font-size:12px;font-weight:500;color:var(--green)}
+.save-trip-btn{background:none;border:1px solid var(--border);border-radius:100px;
+  padding:5px 12px;font-size:11px;color:var(--ink-mid);cursor:pointer;
+  display:flex;align-items:center;gap:4px;transition:all .2s;font-family:'DM Sans',sans-serif}
+.save-trip-btn:hover{background:var(--bg);border-color:var(--ink-light)}
+.save-trip-btn.saved{background:#FEF0F0;border-color:#F8B4B4;color:#C94040}
+.nav-auth{display:flex;align-items:center;gap:8px}
+.nav-user-dot{width:8px;height:8px;border-radius:50%;background:#4CAF50;flex-shrink:0}
+.nav-user-name{font-size:12px;color:rgba(255,255,255,.6);max-width:100px;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:640px){.nav-user-name{display:none}}
 
 .ai-strip{margin-top:56px;background:var(--green);border-radius:var(--r-lg);
   padding:36px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
@@ -86,7 +100,13 @@ footer a:hover{color:#C8A87A}
     <a class="nl" href="table.html">Where to Eat</a>
     <a class="nl" href="wear.html">What to Wear</a>
   </div>
-  <a class="nav-cta" href="app.html">Open App ↗</a>
+  <div style="display:flex;align-items:center;gap:12px">
+    <div class="nav-auth" id="nav-auth" style="display:none">
+      <span class="nav-user-dot"></span>
+      <span class="nav-user-name" id="nav-user-name"></span>
+    </div>
+    <a class="nav-cta" href="app.html">Open App ↗</a>
+  </div>
 </nav>
 
 <div class="page-hero">
@@ -106,7 +126,10 @@ footer a:hover{color:#C8A87A}
       <div class="dc-body">
         <div class="dc-desc">Overwater bungalows, impossibly clear lagoons, and the most memorable sunsets of our lives.</div>
         <div class="dc-tags"><span class="dtag">🤿 Snorkeling</span><span class="dtag">🏝️ Islands</span><span class="dtag">🐠 Marine life</span></div>
-        <div class="dc-cta">View itinerary →</div>
+        <div class="dc-footer">
+          <div class="dc-cta">View itinerary →</div>
+          <button class="save-trip-btn" data-dest="fp" data-name="French Polynesia" data-emoji="🇵🇫" data-gradient="linear-gradient(150deg,#6B0010 0%,#CE1126 50%,#003189 100%)" data-href="app.html" onclick="event.preventDefault();event.stopPropagation();toggleSave(this)"><span class="si">♡</span><span class="st">Save</span></button>
+        </div>
       </div>
     </a>
     <a class="dc" href="app.html">
@@ -118,7 +141,10 @@ footer a:hover{color:#C8A87A}
       <div class="dc-body">
         <div class="dc-desc">Cenotes, tacos, and turquoise water. A week that moved between resort luxury and bohemian jungle.</div>
         <div class="dc-tags"><span class="dtag">🌊 Cenotes</span><span class="dtag">🌮 Street food</span><span class="dtag">🏖️ Beach</span></div>
-        <div class="dc-cta">View itinerary →</div>
+        <div class="dc-footer">
+          <div class="dc-cta">View itinerary →</div>
+          <button class="save-trip-btn" data-dest="mexico" data-name="Mexico" data-emoji="🇲🇽" data-gradient="linear-gradient(150deg,#003D20 0%,#006847 50%,#CE1126 100%)" data-href="app.html" onclick="event.preventDefault();event.stopPropagation();toggleSave(this)"><span class="si">♡</span><span class="st">Save</span></button>
+        </div>
       </div>
     </a>
     <a class="dc" href="app.html">
@@ -130,7 +156,10 @@ footer a:hover{color:#C8A87A}
       <div class="dc-body">
         <div class="dc-desc">Medieval walls, island-hopping, and the most underrated seafood in Europe.</div>
         <div class="dc-tags"><span class="dtag">🏛️ Old Town</span><span class="dtag">⛵ Islands</span><span class="dtag">🦞 Seafood</span></div>
-        <div class="dc-cta">View itinerary →</div>
+        <div class="dc-footer">
+          <div class="dc-cta">View itinerary →</div>
+          <button class="save-trip-btn" data-dest="croatia" data-name="Croatia" data-emoji="🇭🇷" data-gradient="linear-gradient(150deg,#001A50 0%,#003DA5 50%,#CC0000 100%)" data-href="app.html" onclick="event.preventDefault();event.stopPropagation();toggleSave(this)"><span class="si">♡</span><span class="st">Save</span></button>
+        </div>
       </div>
     </a>
     <a class="dc" href="app.html">
@@ -142,7 +171,10 @@ footer a:hover{color:#C8A87A}
       <div class="dc-body">
         <div class="dc-desc">Blue domes, ancient ruins, and fava with capers from the island. A week we'd repeat on a loop.</div>
         <div class="dc-tags"><span class="dtag">🏺 History</span><span class="dtag">🌅 Sunsets</span><span class="dtag">🫒 Food</span></div>
-        <div class="dc-cta">View itinerary →</div>
+        <div class="dc-footer">
+          <div class="dc-cta">View itinerary →</div>
+          <button class="save-trip-btn" data-dest="greece" data-name="Greece" data-emoji="🇬🇷" data-gradient="linear-gradient(150deg,#001A4D 0%,#0D5EAF 60%,#6DB4F0 100%)" data-href="app.html" onclick="event.preventDefault();event.stopPropagation();toggleSave(this)"><span class="si">♡</span><span class="st">Save</span></button>
+        </div>
       </div>
     </a>
     <a class="dc" href="japan.html">
@@ -154,7 +186,10 @@ footer a:hover{color:#C8A87A}
       <div class="dc-body">
         <div class="dc-desc">Shinkansen bento boxes, spicy vegan miso ramen at midnight, red torii gates at dawn. Ten days that went by in about four.</div>
         <div class="dc-tags"><span class="dtag">🍜 Ramen</span><span class="dtag">⛩️ Shrines</span><span class="dtag">🛍️ Shopping</span><span class="dtag">🦌 Nara deer</span></div>
-        <div class="dc-cta" style="margin-top:4px">View itinerary →</div>
+        <div class="dc-footer" style="margin-top:4px">
+          <div class="dc-cta">View itinerary →</div>
+          <button class="save-trip-btn" data-dest="japan" data-name="Japan" data-emoji="🇯🇵" data-gradient="linear-gradient(150deg,#1A0000 0%,#6B0015 50%,#BC002D 100%)" data-href="japan.html" onclick="event.preventDefault();event.stopPropagation();toggleSave(this)"><span class="si">♡</span><span class="st">Save</span></button>
+        </div>
         <div style="margin-top:12px;border-top:1px solid var(--border);padding-top:12px">
           <div style="font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-light);margin-bottom:8px">Highlights</div>
           <div style="font-size:12px;color:var(--ink-mid);line-height:1.8">
@@ -189,5 +224,53 @@ footer a:hover{color:#C8A87A}
   </div>
 </footer>
 
+<script>
+firebase.initializeApp({
+  apiKey:"AIzaSyAYMZtdDSCKUxwQKMw6WUhTSKA_kQ6oP8k",
+  authDomain:"travel-a259c.firebaseapp.com",
+  databaseURL:"https://travel-a259c-default-rtdb.firebaseio.com",
+  projectId:"travel-a259c",
+  storageBucket:"travel-a259c.firebasestorage.app",
+  messagingSenderId:"406224865448",
+  appId:"1:406224865448:web:70704fc98cdb97b8a85a9d"
+});
+const auth = firebase.auth();
+const db   = firebase.database();
+let uid = null, savedSet = new Set();
+
+auth.onAuthStateChanged(user => {
+  if (user) {
+    uid = user.uid;
+    document.getElementById('nav-auth').style.display = 'flex';
+    document.getElementById('nav-user-name').textContent = user.displayName?.split(' ')[0] || 'You';
+    db.ref('userSaved/' + uid).on('value', snap => {
+      savedSet = new Set(Object.keys(snap.val() || {}));
+      document.querySelectorAll('.save-trip-btn').forEach(btn => {
+        const saved = savedSet.has(btn.dataset.dest);
+        btn.classList.toggle('saved', saved);
+        btn.querySelector('.si').textContent = saved ? '♥' : '♡';
+        btn.querySelector('.st').textContent = saved ? 'Saved' : 'Save';
+      });
+    });
+  }
+});
+
+function toggleSave(btn) {
+  const dest = btn.dataset.dest;
+  if (!uid) { window.location.href = 'app.html'; return; }
+  const ref = db.ref('userSaved/' + uid + '/' + dest);
+  if (savedSet.has(dest)) {
+    ref.remove();
+  } else {
+    ref.set({
+      name: btn.dataset.name,
+      emoji: btn.dataset.emoji,
+      gradient: btn.dataset.gradient,
+      href: btn.dataset.href || (dest + '.html'),
+      savedAt: new Date().toISOString()
+    });
+  }
+}
+</script>
 </body>
 </html>
