@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Japan — En Route</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#F2EDE6;--white:#FFFDF9;--ink:#1A1814;--ink-mid:#6B6560;--ink-light:#AAA49E;
+  --border:#E4DDD5;--green:#1E3A2A;--gold:#B8894A;--r:14px;--r-lg:22px;
+  --sh:0 2px 12px rgba(30,20,10,.06);--sh-h:0 12px 44px rgba(30,20,10,.12);
+  --jp:#C94040;
+}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--ink)}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;height:58px;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 32px;background:rgba(30,58,42,.96);backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(184,137,74,.2)}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:400;color:#fff;letter-spacing:-.3px;text-decoration:none}
+.nav-logo em{font-style:italic;color:#C8A87A}
+.nav-links{display:flex;gap:4px}
+.nl{color:rgba(255,255,255,.55);font-family:'DM Sans',sans-serif;font-size:13px;
+  padding:7px 14px;border-radius:100px;transition:all .2s;text-decoration:none}
+.nl:hover,.nl.active{color:#fff;background:rgba(255,255,255,.12)}
+.nav-cta{background:var(--gold);color:#fff;border:none;border-radius:100px;padding:9px 20px;
+  font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;cursor:pointer;text-decoration:none;transition:opacity .15s}
+.nav-cta:hover{opacity:.85}
+@media(max-width:640px){nav{padding:0 16px}.nav-links{display:none}}
+
+/* ── HERO ── */
+.hero{min-height:60vh;display:flex;flex-direction:column;align-items:flex-start;
+  justify-content:flex-end;padding:100px 48px 56px;
+  background:linear-gradient(150deg,#0A0A14 0%,#1A1A3E 45%,#3A0A0A 75%,#C94040 100%);
+  position:relative;overflow:hidden}
+.hero-flag{position:absolute;right:40px;bottom:30px;font-size:180px;opacity:.1;line-height:1}
+.hero-back{font-size:12px;color:rgba(255,255,255,.45);text-decoration:none;
+  display:inline-flex;align-items:center;gap:6px;margin-bottom:20px;
+  transition:color .15s}
+.hero-back:hover{color:rgba(255,255,255,.8)}
+.hero-eyebrow{font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:rgba(200,168,122,.7);margin-bottom:12px}
+.hero-title{font-family:'Cormorant Garamond',serif;font-size:clamp(56px,8vw,96px);
+  font-weight:300;color:#fff;line-height:.88;letter-spacing:-2px;margin-bottom:16px}
+.hero-title em{font-style:italic;color:#E8A0A0}
+.hero-sub{font-size:14px;color:rgba(255,255,255,.45);max-width:480px;line-height:1.8;margin-bottom:20px}
+.hero-tags{display:flex;gap:8px;flex-wrap:wrap}
+.ht{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);
+  border-radius:100px;padding:5px 14px;font-size:11px;color:rgba(255,255,255,.65)}
+
+/* ── CITY NAV ── */
+.city-nav{position:sticky;top:58px;z-index:90;background:rgba(255,253,249,.97);
+  backdrop-filter:blur(12px);border-bottom:1px solid var(--border);
+  display:flex;gap:0;overflow-x:auto;scrollbar-width:none}
+.city-nav::-webkit-scrollbar{display:none}
+.cn{background:none;border:none;border-bottom:2px solid transparent;cursor:pointer;
+  padding:14px 22px;font-size:13px;color:var(--ink-light);font-family:'DM Sans',sans-serif;
+  transition:all .2s;white-space:nowrap;text-decoration:none;display:inline-block}
+.cn:hover{color:var(--ink-mid)}
+.cn.active{color:var(--jp);font-weight:500;border-bottom-color:var(--jp)}
+
+/* ── MAIN ── */
+main{max-width:900px;margin:0 auto;padding:56px 24px 96px}
+
+/* ── CITY SECTION ── */
+.city-sec{margin-bottom:72px;scroll-margin-top:110px}
+.city-hd{display:flex;align-items:center;gap:16px;margin-bottom:28px;
+  padding-bottom:16px;border-bottom:2px solid var(--border)}
+.city-hd-flag{font-size:32px}
+.city-hd-info{}
+.city-hd-name{font-family:'Cormorant Garamond',serif;font-size:38px;font-weight:300;
+  letter-spacing:-1px;line-height:1;color:var(--ink)}
+.city-hd-name em{font-style:italic;color:var(--jp)}
+.city-hd-dates{font-size:12px;color:var(--ink-light);margin-top:4px;letter-spacing:.04em}
+
+/* ── DAY CARD ── */
+.day{background:var(--white);border:1px solid var(--border);border-radius:var(--r-lg);
+  margin-bottom:14px;overflow:hidden;box-shadow:var(--sh)}
+.day-hd{display:flex;align-items:center;gap:14px;padding:18px 20px;cursor:pointer;
+  transition:background .15s;user-select:none}
+.day-hd:hover{background:var(--bg)}
+.day-num{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--ink-light);
+  white-space:nowrap;flex-shrink:0}
+.day-icon{font-size:24px;flex-shrink:0;line-height:1}
+.day-title-wrap{flex:1;min-width:0}
+.day-title{font-family:'Cormorant Garamond',serif;font-size:21px;font-weight:600;
+  line-height:1.1;color:var(--ink)}
+.day-sum{font-size:12px;color:var(--ink-light);margin-top:2px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.day-chev{font-size:12px;color:var(--ink-light);flex-shrink:0;transition:transform .25s}
+.day.open .day-chev{transform:rotate(180deg)}
+
+.day-body{display:none;padding:0 20px 20px;border-top:1px solid var(--border)}
+.day.open .day-body{display:block}
+
+.day-section{margin-top:16px}
+.ds-label{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);
+  margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.ds-label::after{content:'';flex:1;height:1px;background:var(--border)}
+.hl{list-style:none;display:flex;flex-direction:column;gap:6px}
+.hl li{font-size:13px;color:var(--ink-mid);display:flex;gap:10px;align-items:flex-start;line-height:1.5}
+.hl li::before{content:'';width:5px;height:5px;border-radius:50%;
+  background:var(--gold);flex-shrink:0;margin-top:6px}
+.hl li strong{color:var(--ink);font-weight:500}
+.hl li em{font-style:italic}
+
+.note-box{background:var(--bg);border-radius:10px;padding:12px 14px;margin-top:12px;
+  font-size:12px;color:var(--ink-mid);line-height:1.7;border-left:3px solid var(--gold)}
+.note-box strong{color:var(--ink);font-weight:500}
+
+.food-tag{display:inline-flex;align-items:center;gap:5px;background:#F5EDD9;
+  border-radius:8px;padding:6px 10px;font-size:12px;font-style:italic;
+  color:var(--ink-mid);margin-top:8px}
+
+/* ── TIPS BOX ── */
+.tips-box{background:var(--green);border-radius:var(--r-lg);padding:32px 28px;margin-top:56px;color:#fff}
+.tips-box h3{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:300;margin-bottom:16px;letter-spacing:-.5px}
+.tips-box h3 em{font-style:italic;color:#C8A87A}
+.tips-list{list-style:none;display:flex;flex-direction:column;gap:10px}
+.tips-list li{font-size:13px;color:rgba(255,255,255,.65);display:flex;gap:10px;line-height:1.6}
+.tips-list li span:first-child{flex-shrink:0}
+
+/* ── FOOTER ── */
+footer{background:var(--green);color:rgba(255,255,255,.45);text-align:center;padding:52px 24px;font-size:13px;line-height:2.4}
+footer a{color:rgba(255,255,255,.6);text-decoration:none;transition:color .15s}
+footer a:hover{color:#C8A87A}
+.ft-logo{font-family:'Cormorant Garamond',serif;font-size:30px;color:#fff;font-weight:300;margin-bottom:10px}
+.ft-logo em{font-style:italic;color:#C8A87A}
+.ft-sep{margin:0 10px;opacity:.3}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="index.html">En <em>Route</em></a>
+  <div class="nav-links">
+    <a class="nl" href="story.html">Our Story</a>
+    <a class="nl active" href="trips.html">Trips</a>
+    <a class="nl" href="table.html">Where to Eat</a>
+    <a class="nl" href="wear.html">What to Wear</a>
+  </div>
+  <a class="nav-cta" href="app.html">Open App ↗</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <span class="hero-flag">🇯🇵</span>
+  <a class="hero-back" href="trips.html">← All Trips</a>
+  <div class="hero-eyebrow">Nov 26 – Dec 6, 2025 · 10 nights</div>
+  <h1 class="hero-title">Japan</h1>
+  <p class="hero-sub">Tokyo · Kyoto · Nara · Osaka. Shinkansen bento boxes, vegan ramen that ruined us for all other ramen, red torii gates at dawn, and more deer than expected.</p>
+  <div class="hero-tags">
+    <span class="ht">🏙️ Tokyo</span>
+    <span class="ht">⛩️ Kyoto</span>
+    <span class="ht">🦌 Nara</span>
+    <span class="ht">🍜 Ramen</span>
+    <span class="ht">🛍️ Shopping</span>
+    <span class="ht">🚄 Shinkansen</span>
+  </div>
+</div>
+
+<!-- CITY NAV -->
+<div class="city-nav">
+  <a class="cn active" href="#tokyo-1" onclick="setActive(this)">Tokyo I</a>
+  <a class="cn" href="#kyoto" onclick="setActive(this)">Kyoto</a>
+  <a class="cn" href="#nara-osaka" onclick="setActive(this)">Nara & Osaka</a>
+  <a class="cn" href="#tokyo-2" onclick="setActive(this)">Tokyo II</a>
+</div>
+
+<main>
+
+  <!-- ══ TOKYO I ══ -->
+  <div class="city-sec" id="tokyo-1">
+    <div class="city-hd">
+      <span class="city-hd-flag">🏙️</span>
+      <div class="city-hd-info">
+        <div class="city-hd-name">Tokyo <em>I</em></div>
+        <div class="city-hd-dates">Nov 26 – Nov 29 · 3 days, 4 nights</div>
+      </div>
+    </div>
+
+    <!-- Day 1 -->
+    <div class="day open">
+      <div class="day-hd" onclick="toggleDay(this)">
+        <span class="day-num">Day 1 · Nov 26</span>
+        <span class="day-icon">🛬</span>
+        <div class="day-title-wrap">
+          <div class="day-title">Arrival Night</div>
+          <div class="day-sum">Shinjuku check-in · First taste of Tokyo</div>
+        </div>
+        <span class="day-chev">▼</span>
+      </div>
+      <div class="day-body">
+        <div class="day-section">
+          <div class="ds-label">Evening</div>
+          <ul class="hl">
+            <li>Arrived in Tokyo in the evening and checked into a hotel near <strong>Shinjuku</strong>.</li>
+            <li>Grabbed a light dinner — either the tiny lantern-lit alleyways of <strong>Omoide Yokocho</strong> (yakitori stalls, very late-night, cash only) or <strong>Ramen Nagi</strong> for a quick, good bowl near the hotel.</li>
+            <li>Turned in early to recover from jet lag — the right call.</li>
+          </ul>
+        </div>
+        <div class="food-tag">🍜 Ramen Nagi or 🍢 Omoide Yokocho — either works for a quick, unfussy arrival dinner</div>
+      </div>
+    </div>
+
+    <!-- Day 2 -->
+    <div class="day">
+      <div class="day-hd" onclick="toggleDay(this)">
+        <span class="day-num">Day 2 · Nov 27</span>
+        <span class="day-icon">⛩️</span>
+        <div class="day-title-wrap">
+          <div class="day-title">Classic & Cultural Tokyo</div>
+          <div class="day-sum">Meiji Shrine · Shibuya Crossing · Asakusa · Ueno</div>
+        </div>
+        <span class="day-chev">▼</span>
+      </div>
+      <div class="day-body">
+        <div class="day-section">
+          <div class="ds-label">Morning</div>
+          <ul class="hl">
+            <li>Started at <strong>Meiji Jingu Shrine</strong> — peaceful forested walk, especially beautiful in autumn.</li>
+            <li>Walked to <strong>Shibuya Crossing</strong> and explored the surrounding neighbourhoods. The crossing is worth seeing in daylight and again at night — completely different energy.</li>
+          </ul>
+        </div>
+        <div class="day-section">
+          <div class="ds-label">Lunch</div>
+          <div class="food-tag">🍜 Jikasei Mensho — spicy vegan miso ramen. This is the one. We came back twice more.</div>
+        </div>
+        <div class="day-section">
+          <div class="ds-label">Afternoon</div>
+          <ul class="hl">
+            <li>Took the train to <strong>Asakusa</strong>. Visited <strong>Senso-ji Temple</strong> and walked <strong>Nakamise Street</strong> for snacks and souvenirs — the street leading up to the temple is half the fun.</li>
+            <li>Walked along the <strong>Sumida River</strong> toward <strong>Tokyo Skytree</strong> for skyline views.</li>
+          </ul>
+        </div>
+        <div class="day-section">
+          <div class="ds-label">Evening</div>
+          <ul class="hl">
+            <li>Headed to <strong>Ueno Park</strong> for fall foliage, museums, and a calmer pace.</li>
+            <li>Explored <strong>Ameyoko Market</strong> for street food and local goods.</li>
+            <li><em>There's an underground pizza place near here that was genuinely excellent — we just can't remember the name. Ask the locals.</em></li>
+            <li>Returned to Shibuya to see the crossing at night and visit the <strong>Hachiko Statue</strong>.</li>
+          </ul>
+        </div>
+        <div class="note-box"><strong>Note:</strong> We ended up at an Indian restaurant near Shibuya for dinner. Tokyo has a surprisingly strong Indian food scene — don't feel bad about it.</div>
+      </div>
+    </div>
+
+    <!-- Day 3 -->
+    <div class="day">
+      <div class="day-hd" onclick="toggleDay(this)">
+        <span class="day-num">Day 3 · Nov 28</span>
+        <span class="day-icon">🛍️</span>
+        <div class="day-title-wrap">
+          <div class="day-title">Shopping Day</div>
+          <div class="day-sum">Ginza — beauty, fashion, luxury, the 10-floor Uniqlo</div>
+        </div>
+        <span class="day-chev">▼</span>
+      </div>
+      <div class="day-body">
+        <div class="day-section">
+          <div class="ds-label">Morning & Afternoon — Ginza</div>
+          <ul class="hl">
+            <li><strong>Onitsuka Tiger Ginza</strong> — if you want customised Tiger shoes, start here and allow extra time. Worth it.</li>
+            <li><strong>Nissan Crossing</strong> showroom, with a café on the third floor. A good first stop to orient yourself in Ginza.</li>
+            <li><strong>Age.3</strong> — known for sweet sandwiches. Menu items 1–7 are vegetarian and egg-free. Unusual and worth it for the experience.</li>
+            <li>Luxury flagship stores: <strong>Chanel, Dior, Louis Vuitton</strong> — all here if you're shopping.</li>
+            <li><strong>Uniqlo Ginza</strong> — 10 floors. Block out proper time. The quality-to-price ratio in Japan is extraordinary.</li>
+            <li><strong>Mitsukoshi Department Store</strong> — best place for Japanese cosmetics, beauty, and skincare. The basement food hall is also spectacular.</li>
+          </ul>
+        </div>
+        <div class="day-section">
+          <div class="ds-label">Dinner</div>
+          <div class="food-tag">🍜 T's TanTan Ramen at Tokyo Station — 100% vegan, outstanding. Inside the station, perfect if you're heading that way.</div>
+        </div>
+        <div class="day-section">
+          <div class="ds-label">Optional Evening</div>
+          <ul class="hl">
+            <li>Visit <strong>TeamLab Borderless</strong> if it's open — immersive digital art, book ahead.</li>
+            <li>Or see <strong>Tokyo Tower</strong> illuminated at night — visible from many parts of the city.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Day 4 -->
+    <div class="day">
+      <div class="day-hd" onclick="toggleDay(this)">
+        <span class="day-num">Day 4 · Nov 29</span>
+        <span class="day-icon">🚄</span>
+        <div class="day-title-wrap">
+          <div class="day-title">Tokyo → Kyoto</div>
+          <div class="day-sum">Shinjuku morning · Shinkansen · Ekiben on the train</div>
+        </div>
+        <span class="day-chev">▼</span>
+      </div>
+      <div class="day-body">
+        <div class="day-section">
+          <div class="ds-label">Morning</div>
+          <ul class="hl">
+            <li>Spent a relaxed morning strolling around <strong>Shinjuku</strong> — café breakfast, final wander.</li>
+            <li>Late morning checkout and headed to <strong>Tokyo Station</strong>.</li>
+          </ul>
+        </div>
+        <div class="day-section">
+          <div class="ds-label">Travel</div>
+          <ul class="hl">
+            <li>Took the <strong>Shinkansen to Kyoto</strong> (~11 AM). Journey takes about 2h 15min — genuinely one of the great train journeys.</li>
+            <li>Got an <strong>ekiben</strong> (train bento box) 🍱 at the station before boarding. This is not optional — it's a ritual.</li>
+          </ul>
+        </div>
+        <div class="note-box"><strong>Tip:</strong> Buy your Shinkansen tickets in advance, especially if you have a JR Pass. The seats fill up.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ KYOTO ══ -->
+  <div class="city-sec" id="kyoto">
+    <div class="city-hd">
+      <span class="city-hd-flag">⛩️</span>
+      <div class="city-hd-info">
+        <div class="city-hd-name">Kyoto</div>
+        <div class="city-hd-dates">Nov 29 – Dec 2 · 4 days</div>
+      </div>
+    </div>
+
+    <!-- Kyoto Arrival Evening -->
+    <div class="day open">
+      <div class="day-hd" onclick="toggleDay(this)">
+        <span class="day-num">Evening · Nov 29</span>
+        <span class="day-icon">🏮</span>
+        <div class="day-title-wrap">
+          <div class="day-title">Kyoto Arrival & Gion</div>
+          <div class="day-sum">Hotel shrine · Yasaka · Gion dinner</div>
+        </div>
+        <span class="day-chev">▼</span>
+      </div>
+      <div class="day-body">
+        <div class="day-section">
+          <div class="ds-label">Evening</div>
+          <ul class="hl">
+            <li>Checked into the hotel. Our hotel recommended a nearby shrine — name unknown but described as highly memorable. Ask your hotel the same question.</li>
+            <li>Visited <strong>Yasaka Shrine</strong>, beautifully illuminated at night. It connects Gion with Maruyama Park — a stunning entry point to the neighbourhood.</li>
+            <li>Explored <strong>Gion</strong> — lantern-lit streets, wooden machiya townhouses, possibly a geiko sighting if you're quiet and lucky.</li>
+          </ul>
+        </div>
+        <div class="food-tag">🍜 Uzu Ramen or Uno Ramen in Gion — both excellent. Reserve ahead, the queues without a booking are long.</div>
+      </div>
+    </div>
+
+    <!-- West Kyoto -->
+    <div class="day">
+      <div class="day-hd" onclick="toggleDay(this)">
+        <span class="day-num">Day 5 · Nov 30</span>
+        <span class="day-icon">✨</span>
+        <div class="day-title-wrap">
+          <div class="day-title">West Kyoto</div>
+          <div class="day-sum">Kinkaku-ji · Arashiyama · Bamboo Grove · Togetsukyo Bridge</div>
+        </div>
+        <span class="day-chev">▼</span>
+      </div>
+      <div class="day-body">
+        <div class="note-box"><strong>Our approach:</strong> We split Kyoto into West and East, dedicating a full day to each. This is the right call — trying to do both in one day is exhausting and rushed.</div>
+        <div class="day-section">
+          <div class="ds-label">Morning</div>
+          <ul class="hl">
+            <li>Visited <strong>Kinkaku-ji (Golden Pavilion)</strong> — gold-leaf temple reflecting perfectly over its pond. Go early to beat the crowds.</li>
+            <li>Took a bus from Kinkaku-ji to <strong>Arashiyama</strong>.</li>
+          </ul>
+        </div>
+        <div class="day-section">
+          <div class="ds-label">Afternoon</div>
+          <ul class="hl">
+            <li>Walked through the <strong>Arashiyama Bamboo Grove</strong> — genuinely otherworldly, especially in the morning light. Short walk but memorable.</li>
+            <li>Crossed <strong>Togetsukyo Bridge</strong> — one of Kyoto's most scenic spots. Perfect for photography.</li>
+            <li>This area is ideal for a relaxed afternoon: eating, sitting by the river, exploring at a slow pace.</li>
+          </ul>
+        </div>
+        <div class="food-tag">🍛 Suraj Mahal for lunch — Indian restaurant near Arashiyama, a bit of a walk but the food is excellent.</div>
+        <div class="day-section">
+          <div class="ds-label">Evening</div>
+          <ul class="hl">
+            <li>Returned to <strong>Gion</strong> to explore the shops and wander the quiet streets at dusk.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- East Kyoto -->
+    <div class="day">
+      <div class="day-hd" onclick="toggleDay(this)">
+        <span class="day-num">Day 7 · Dec 2</span>
+        <span class="day-icon">🌅</span>
+        <div class="day-title-wrap">
+          <div class="day-title">East Kyoto</div>
+          <div class="day-sum">Fushimi Inari · Nishiki Market · Matcha · Kiyomizu-dera at night</div>
+        </div>
+        <span class="day-chev">▼</span>
+      </div>
+      <div class="day-body">
+        <div class="day-section">
+          <div class="ds-label">Morning</div>
+          <ul class="hl">
+            <li>Started at <strong>Fushimi Inari Taisha</strong> — the iconic red torii gates. Go first thing in the morning for fewer crowds. You don't have to hike to the top; the lower gates are the most photographed.</li>
+            <li>Took a bus to <strong>Nishiki Market</strong> for lunch and shopping. Nishiki closes earlier than most, so prioritise this over afternoon plans.</li>
+          </ul>
+        </div>
+        <div class="food-tag">🍜 Engine Ramen near Nishiki Market — great vegan ramen. Several Indian food options also available in the area.</div>
+        <div class="day-section">
+          <div class="ds-label">Afternoon</div>
+          <ul class="hl">
+            <li>Visited an <strong>Owl Forest</strong> near Nishiki Market — a unique and genuinely memorable experience. Small but worth it.</li>
+            <li>Did a <strong>matcha-making experience</strong> in East Kyoto (booked via Airbnb Experiences). One of the highlights of the entire trip.</li>
+          </ul>
+        </div>
+        <div class="day-section">
+          <div class="ds-label">Evening</div>
+          <ul class="hl">
+            <li>Evening visit to <strong>Kiyomizu-dera Temple</strong> — stunning when illuminated at night. The walk up through the charming streets and shops is part of the experience.</li>
+            <li>Passed by the famous <em>viral mochi-making spot</em> on the way up. We didn't wait in line but could see why people do.</li>
+          </ul>
+        </div>
+        <div class="food-tag">🍛 VOG Kyoto for dinner — all-vegetarian Indian restaurant. The naan is incredible. Highly recommended.</div>
+        <div class="note-box"><strong>Tip:</strong> This day can also work with Kiyomizu-dera in the afternoon, but we prioritised Nishiki Market first since it closes sooner.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ NARA & OSAKA ══ -->
+  <div class="city-sec" id="nara-osaka">
+    <div class="city-hd">
+      <span class="city-hd-flag">🦌</span>
+      <div class="city-hd-info">
+        <div class="city-hd-name">Nara <em>& Osaka</em></div>
+        <div class="city-hd-dates">Dec 1 · Day trip from Kyoto</div>
+      </div>
+    </div>
+
+    <div class="day open">
+      <div class="day-hd" onclick="toggleDay(this)">
+        <span class="day-num">Day 6 · Dec 1</span>
+        <span class="day-icon">🦌</span>
+        <div class="day-title-wrap">
+          <div class="day-title">Nara Day Trip → Osaka Evening</div>
+          <div class="day-sum">Deer · Todai-ji · Dotonbori · Back to Kyoto</div>
+        </div>
+        <span class="day-chev">▼</span>
+      </div>
+      <div class="day-body">
+        <div class="day-section">
+          <div class="ds-label">Morning — Nara</div>
+          <ul class="hl">
+            <li>Took the train from Kyoto to Nara (~45 min via Kintetsu Line).</li>
+            <li>Visited <strong>Todai-ji Temple</strong> — home of the Great Buddha, genuinely impressive scale.</li>
+            <li>Spent a lot of time in <strong>Nara Park</strong> with the deer. They are tame, they will bow for crackers, and they will also headbutt you. Budget more time than you think here.</li>
+          </ul>
+        </div>
+        <div class="day-section">
+          <div class="ds-label">Afternoon</div>
+          <ul class="hl">
+            <li>Walked to <strong>Kasuga Taisha Shrine</strong> — stone lanterns lining maple-lined paths. Beautiful, especially in November foliage.</li>
+            <li>We skipped Naramachi due to time — it's walkable historic streets, worth a detour if you have it.</li>
+            <li>Took a train to <strong>Osaka</strong>.</li>
+          </ul>
+        </div>
+        <div class="day-section">
+          <div class="ds-label">Evening — Osaka</div>
+          <ul class="hl">
+            <li>Walked through <strong>Dotonbori</strong> — loud, lit-up, unapologetically touristy and fun for an evening.</li>
+            <li>Got a massage and used wellness services before returning to Kyoto.</li>
+          </ul>
+        </div>
+        <div class="note-box">
+          <strong>Our honest take on Osaka:</strong> We wouldn't recommend spending more than one day here. We didn't visit all the major attractions and heard mixed feedback. As a day-trip extension from Nara it works well, but we wouldn't base ourselves there. Common highlights people visit: Osaka Castle, Kuromon Ichiba Market, Shinsaibashi Shopping Arcade, Umeda Sky Building, Shinsekai & Tsutenkaku Tower.
+        </div>
+        <div class="food-tag">🍜 Ramen & izakayas in Dotonbori — the street food scene is the main event.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ TOKYO II ══ -->
+  <div class="city-sec" id="tokyo-2">
+    <div class="city-hd">
+      <span class="city-hd-flag">🏙️</span>
+      <div class="city-hd-info">
+        <div class="city-hd-name">Tokyo <em>II</em></div>
+        <div class="city-hd-dates">Dec 3 – Dec 6 · 3 days + departure morning</div>
+      </div>
+    </div>
+
+    <!-- Dec 3 -->
+    <div class="day open">
+      <div class="day-hd" onclick="toggleDay(this)">
+        <span class="day-num">Day 8 · Dec 3</span>
+        <span class="day-icon">🏙️</span>
+        <div class="day-title-wrap">
+          <div class="day-title">Back to Tokyo</div>
+          <div class="day-sum">Shibuya check-in · dinner near the crossing</div>
+        </div>
+        <span class="day-chev">▼</span>
+      </div>
+      <div class="day-body">
+        <div class="day-section">
+          <div class="ds-label">Evening</div>
+          <ul class="hl">
+            <li>Checked into hotel near <strong>Shibuya Crossing</strong> — the best base for this part of the trip.</li>
+          </ul>
+        </div>
+        <div class="food-tag">🍜 Jikasei Mensho or Iskya Maska (all-vegan, same complex) — both excellent. We ate at Jikasei Mensho three times total on this trip. Still not sorry.</div>
+      </div>
+    </div>
+
+    <!-- Dec 4 -->
+    <div class="day">
+      <div class="day-hd" onclick="toggleDay(this)">
+        <span class="day-num">Day 9 · Dec 4</span>
+        <span class="day-icon">🛒</span>
+        <div class="day-title-wrap">
+          <div class="day-title">Relaxed Shopping Day</div>
+          <div class="day-sum">Shibuya streets · Ginza Donki · Savoy Pizza</div>
+        </div>
+        <span class="day-chev">▼</span>
+      </div>
+      <div class="day-body">
+        <div class="day-section">
+          <div class="ds-label">Day</div>
+          <ul class="hl">
+            <li>Took the day slow — slept in and explored <strong>Shibuya shopping streets</strong>.</li>
+            <li>Skipped Mt. Fuji — we're from Seattle and the weather was cloudy (similar to Mt. Rainier conditions). No regrets.</li>
+            <li><strong>Ginza Donki</strong> (Don Quijote) for skincare and souvenirs — multiple floors of Japanese beauty products at great prices. Go with a list or you'll be there for hours.</li>
+            <li>Returned to hotel to reorganise luggage. A practical but necessary afternoon.</li>
+          </ul>
+        </div>
+        <div class="note-box"><strong>Skip:</strong> Falafel Brothers in this area. We went — it was fine but we wouldn't go back.</div>
+        <div class="food-tag">🍕 Savoy Pizza for dinner — excellent vegetarian pizza and pasta. One of our favourite meals of the whole trip.</div>
+      </div>
+    </div>
+
+    <!-- Dec 5 -->
+    <div class="day">
+      <div class="day-hd" onclick="toggleDay(this)">
+        <span class="day-num">Day 10 · Dec 5</span>
+        <span class="day-icon">🗼</span>
+        <div class="day-title-wrap">
+          <div class="day-title">Rest Day & Tokyo Tower</div>
+          <div class="day-sum">Packing · Massage · Evening tower visit</div>
+        </div>
+        <span class="day-chev">▼</span>
+      </div>
+      <div class="day-body">
+        <div class="day-section">
+          <div class="ds-label">Day</div>
+          <ul class="hl">
+            <li>Light day focused on packing and weighing suitcases.</li>
+            <li>Got a massage in Tokyo — easily bookable, excellent value.</li>
+            <li>Visited <strong>Tokyo Tower</strong> in the evening — the illuminated tower is one of the most recognisable views in the city.</li>
+          </ul>
+        </div>
+        <div class="food-tag">🏪 Convenience store dinner — vegetarian items from 7-Eleven. Japanese convenience stores are genuinely good. This is not a hardship.</div>
+      </div>
+    </div>
+
+    <!-- Dec 6 -->
+    <div class="day">
+      <div class="day-hd" onclick="toggleDay(this)">
+        <span class="day-num">Bonus · Dec 6</span>
+        <span class="day-icon">✈️</span>
+        <div class="day-title-wrap">
+          <div class="day-title">Departure Morning</div>
+          <div class="day-sum">Senso-ji again · final ramen · departure</div>
+        </div>
+        <span class="day-chev">▼</span>
+      </div>
+      <div class="day-body">
+        <div class="day-section">
+          <div class="ds-label">Morning</div>
+          <ul class="hl">
+            <li>Visited <strong>Senso-ji Temple</strong> again and shopped at the market in front — different energy than the first visit, which is the point.</li>
+          </ul>
+        </div>
+        <div class="food-tag">🍜 Jikasei Mensho for a final lunch before departure. Of course.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TIPS -->
+  <div class="tips-box">
+    <h3>Things we'd tell <em>you</em> before you go</h3>
+    <ul class="tips-list">
+      <li><span>🚄</span><span>Get a <strong>JR Pass</strong> before you leave home — it covers the Shinkansen and most trains. Buy it outside Japan; it's significantly cheaper.</span></li>
+      <li><span>💴</span><span>Japan is still <strong>heavily cash-based</strong>. Carry yen, especially for smaller restaurants, markets, and shrines.</span></li>
+      <li><span>📶</span><span>Get a <strong>pocket WiFi or SIM card</strong> at the airport. Google Maps works perfectly and you'll need it constantly.</span></li>
+      <li><span>🍜</span><span><strong>Jikasei Mensho</strong> — eat here. We said it three times in this itinerary for a reason.</span></li>
+      <li><span>⛩️</span><span>Kyoto is best split <strong>East and West</strong>. One full day each. Don't try to do both in a day.</span></li>
+      <li><span>📅</span><span>Reserve ramen restaurants in Gion (<strong>Uzu and Uno</strong>) before you arrive — the queues for walk-ins are not worth it.</span></li>
+      <li><span>🦌</span><span>The Nara deer <strong>will bow</strong> for deer crackers. It's genuinely delightful. Budget more time than you think.</span></li>
+      <li><span>🏪</span><span>Japanese <strong>convenience stores</strong> (7-Eleven, FamilyMart, Lawson) have genuinely excellent food. Don't dismiss them for a quick meal.</span></li>
+    </ul>
+  </div>
+
+</main>
+
+<footer>
+  <div class="ft-logo">En <em>Route</em></div>
+  <div>Real trips. Honest picks. A little AI magic.</div>
+  <div style="margin-top:12px">
+    <a href="story.html">Our Story</a><span class="ft-sep">·</span>
+    <a href="trips.html">Trips</a><span class="ft-sep">·</span>
+    <a href="table.html">Where to Eat</a><span class="ft-sep">·</span>
+    <a href="wear.html">What to Wear</a><span class="ft-sep">·</span>
+    <a href="app.html">Open App</a>
+  </div>
+</footer>
+
+<script>
+function toggleDay(hd) {
+  hd.closest('.day').classList.toggle('open');
+}
+function setActive(el) {
+  document.querySelectorAll('.cn').forEach(n => n.classList.remove('active'));
+  el.classList.add('active');
+}
+// Highlight city in nav on scroll
+const sections = document.querySelectorAll('.city-sec');
+const navLinks = document.querySelectorAll('.cn');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(sec => {
+    if (window.scrollY >= sec.offsetTop - 130) current = sec.id;
+  });
+  navLinks.forEach(nl => {
+    nl.classList.toggle('active', nl.getAttribute('href') === '#' + current);
+  });
+});
+</script>
+</body>
+</html>
