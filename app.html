@@ -356,7 +356,24 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--ink)}
     <span class="hdr-title" id="hdr-title">En Route</span>
     <div class="hdr-actions">
       <button class="hdr-btn hidden" id="btn-share" onclick="openShare()" title="Share trip">🔗</button>
-      <img id="avatar" alt="You" onclick="navigate('settings')">
+      <div style="position:relative">
+        <img id="avatar" alt="You" onclick="toggleAvatarMenu()" style="cursor:pointer">
+        <div id="avatar-menu" style="display:none;position:absolute;top:38px;right:0;
+          background:#fff;border:1px solid var(--border);border-radius:14px;
+          box-shadow:var(--sh-h);min-width:160px;overflow:hidden;z-index:200">
+          <div id="av-name" style="padding:12px 14px 8px;font-size:13px;font-weight:500;
+            border-bottom:1px solid var(--border);color:var(--ink)">—</div>
+          <button onclick="navigate('settings');toggleAvatarMenu()"
+            style="width:100%;padding:11px 14px;text-align:left;background:none;border:none;
+            font-size:13px;cursor:pointer;font-family:'DM Sans',sans-serif;color:var(--ink);
+            display:flex;align-items:center;gap:8px">⚙️ Settings</button>
+          <button onclick="confirmSignOut()"
+            style="width:100%;padding:11px 14px;text-align:left;background:none;
+            border:none;border-top:1px solid var(--border);
+            font-size:13px;cursor:pointer;font-family:'DM Sans',sans-serif;color:#E53935;
+            display:flex;align-items:center;gap:8px">← Sign out</button>
+        </div>
+      </div>
     </div>
   </header>
 
@@ -649,6 +666,7 @@ auth.onAuthStateChanged(user => {
     }
     document.getElementById('stg-name').textContent  = user.displayName||'—';
     document.getElementById('stg-email').textContent = user.email||'—';
+    document.getElementById('av-name').textContent   = user.displayName||'—';
     const ai = document.getElementById('api-url');
     if(ai) ai.value = apiUrl;
     loadTrips();
@@ -662,8 +680,10 @@ auth.onAuthStateChanged(user => {
 });
 
 function signIn(){ auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(console.error); }
-function confirmSignOut(){ document.getElementById('so-mod').style.display='flex'; }
+function confirmSignOut(){ document.getElementById('avatar-menu').style.display='none'; document.getElementById('so-mod').style.display='flex'; }
 function doSignOut(){ auth.signOut().then(()=>{ window.location.href='index.html'; }); }
+function toggleAvatarMenu(){ const m=document.getElementById('avatar-menu'); m.style.display=m.style.display==='none'?'block':'none'; }
+document.addEventListener('click', e=>{ if(!e.target.closest('#avatar')&&!e.target.closest('#avatar-menu')) document.getElementById('avatar-menu').style.display='none'; });
 function saveApiUrl(v){ apiUrl=v; localStorage.setItem('travel_api_url',v); }
 
 /* === NAVIGATION === */
